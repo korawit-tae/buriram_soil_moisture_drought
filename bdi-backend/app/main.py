@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.v1 import districts, historical, performance, predictions, soil_moisture
-from app.config import API_PREFIX, CORS_ORIGINS, MODEL_PATH
+from app.config import API_PREFIX, CORS_ORIGINS, CORS_ORIGIN_REGEX, MODEL_PATH
 from app.database.connection import initialize_database
 
 
@@ -26,6 +26,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=CORS_ORIGINS,
+    allow_origin_regex=CORS_ORIGIN_REGEX,
     allow_credentials=False,
     allow_methods=["GET", "POST"],
     allow_headers=["*"],

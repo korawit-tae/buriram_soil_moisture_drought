@@ -17,4 +17,7 @@ CORS_ORIGINS = [
     ).split(",")
     if origin.strip()
 ]
+CORS_ORIGIN_REGEX = os.getenv(
+    "BDI_CORS_ORIGIN_REGEX", r"^https://[a-zA-Z0-9.-]+\.vercel\.app$"
+).strip() or None
 API_PREFIX = "/api/v1"

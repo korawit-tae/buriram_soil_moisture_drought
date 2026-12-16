@@ -83,7 +83,11 @@ def test_model_performance_endpoint_exposes_validated_metrics():
 
 def test_local_frontend_origins_are_allowed():
     with TestClient(app) as client:
-        for origin in ("http://localhost:3000", "http://127.0.0.1:3000"):
+        for origin in (
+            "http://localhost:3000",
+            "http://127.0.0.1:3000",
+            "https://bdi-frontend-ajyo1jpmd-taeezx44s-projects.vercel.app",
+        ):
             response = client.get("/api/v1/districts", headers={"Origin": origin})
             assert response.status_code == 200
             assert response.headers["access-control-allow-origin"] == origin
