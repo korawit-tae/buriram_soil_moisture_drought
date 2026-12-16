@@ -13,7 +13,7 @@ DISTRICT_GEOJSON_PATH = Path(
 CORS_ORIGINS = [
     origin.strip()
     for origin in os.getenv(
-        "BDI_CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"
+        "BDI_CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000,https://bdi-frontend-b8js0js7b-taeezx44s-projects.vercel.app"
     ).split(",")
     if origin.strip()
 ]

@@ -38,3 +38,4 @@ bdi-frontend/out/
 .env.*
 !.env.example
 !.env.local.example
+!.env.production

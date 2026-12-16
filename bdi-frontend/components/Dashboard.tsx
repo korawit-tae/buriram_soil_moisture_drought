@@ -32,14 +32,45 @@ type Performance = {
   classification_confusion_matrix_labels: string[];
 };
 
-async function getJson<T>(path: string): Promise<T> {
-  const response = await fetch(`${API_ROOT}${path}`, { cache: "no-store" });
-  if (!response.ok) {
-	let detail = `${response.status} ${response.statusText}`;
-	try { const body = await response.json(); detail = body.detail ?? detail; } catch { /* use HTTP status */ }
-	throw new Error(detail);
+async function postJson<T>(path: string, body: unknown, retries = 3): Promise<T> {
+  for (let attempt = 0; attempt < retries; attempt++) {
+    try {
+      const response = await fetch(`${API_ROOT}${path}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+        cache: "no-store",
+      });
+      if (!response.ok) {
+        let detail = `${response.status} ${response.statusText}`;
+        try { const data = await response.json(); detail = data.detail ?? detail; } catch { /* use HTTP status */ }
+        throw new Error(detail);
+      }
+      return response.json() as Promise<T>;
+    } catch (error) {
+      if (attempt === retries - 1) throw error;
+      await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
+    }
   }
-  return response.json() as Promise<T>;
+  throw new Error("Max retries exceeded");
+}
+
+async function getJson<T>(path: string, retries = 3): Promise<T> {
+  for (let attempt = 0; attempt < retries; attempt++) {
+    try {
+      const response = await fetch(`${API_ROOT}${path}`, { cache: "no-store" });
+      if (!response.ok) {
+        let detail = `${response.status} ${response.statusText}`;
+        try { const body = await response.json(); detail = body.detail ?? detail; } catch { /* use HTTP status */ }
+        throw new Error(detail);
+      }
+      return response.json() as Promise<T>;
+    } catch (error) {
+      if (attempt === retries - 1) throw error;
+      await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
+    }
+  }
+  throw new Error("Max retries exceeded");
 }
 
 async function loadResearchRows(): Promise<HistoricalRecord[]> {
@@ -48,7 +79,7 @@ async function loadResearchRows(): Promise<HistoricalRecord[]> {
   let offset = 0;
   let total = 0;
   do {
-	const result = await getJson<HistoricalResponse>(`/api/v1/historical?from_month=2015-04&to_month=2026-10&limit=${pageSize}&offset=${offset}`);
+	const result = await getJson<HistoricalResponse>(`/api/v1/historical?from_month=2015-04&to_month=2026-10&limit=${pageSize}&offset=${offset}`, 3);
 	collected.push(...result.records);
 	total = result.total;
 	offset += result.records.length;
@@ -108,26 +139,30 @@ export default function Dashboard() {
 
   useEffect(() => {
 	let active = true;
-	Promise.all([
-	  getJson<{ districts: District[] }>("/api/v1/districts"),
-	  getJson<FeatureCollection>("/api/v1/districts/geojson"),
-	  loadResearchRows(),
-	  getJson<Performance>("/api/v1/performance"),
-	]).then(([districtData, geojson, history, scores]) => {
-	  if (!active) return;
-	  setDistricts(districtData.districts);
-	  setBoundaries(geojson);
-	  setRecords(history);
-	  setPerformance(scores);
-	  setSelectedDistrict(districtData.districts[0]?.district_code ?? "");
-	  const latest = history.map((row) => row.month).sort().at(-1) ?? "2026-10";
-	  setSelectedMonth(latest);
-	  setLoading(false);
-	}).catch((reason: unknown) => {
-	  if (!active) return;
-	  setError(reason instanceof Error ? reason.message : "Unable to connect to the BDI API.");
-	  setLoading(false);
-	});
+	const loadData = async () => {
+	  try {
+		const [districtData, geojson, history, scores] = await Promise.all([
+		  getJson<{ districts: District[] }>("/api/v1/districts", 5),
+		  getJson<FeatureCollection>("/api/v1/districts/geojson", 5),
+		  loadResearchRows(),
+		  getJson<Performance>("/api/v1/performance", 5),
+		]);
+		if (!active) return;
+		setDistricts(districtData.districts);
+		setBoundaries(geojson);
+		setRecords(history);
+		setPerformance(scores);
+		setSelectedDistrict(districtData.districts[0]?.district_code ?? "");
+		const latest = history.map((row) => row.month).sort().at(-1) ?? "2026-10";
+		setSelectedMonth(latest);
+		setLoading(false);
+	  } catch (error) {
+		if (!active) return;
+		setError(error instanceof Error ? error.message : "Unable to connect to the BDI API. The backend may be waking up - please wait a moment.");
+		setLoading(false);
+	  }
+	};
+	void loadData();
 	return () => { active = false; };
   }, []);
 
@@ -169,7 +204,7 @@ export default function Dashboard() {
 	if (!selectedDistrict) return;
 	let active = true;
 	setSoilLoading(true);
-	getJson<{ records: SoilSeries[] }>(`/api/v1/soil-moisture?district_code=${encodeURIComponent(selectedDistrict)}&from_month=2015-04&to_month=2026-10`)
+	getJson<{ records: SoilSeries[] }>(`/api/v1/soil-moisture?district_code=${encodeURIComponent(selectedDistrict)}&from_month=2015-04&to_month=2026-10`, 3)
 	  .then((result) => { if (active) setSoilSeries(result.records); })
 	  .catch(() => { if (active) setSoilSeries([]); })
 	  .finally(() => { if (active) setSoilLoading(false); });
@@ -181,13 +216,19 @@ export default function Dashboard() {
 	setPredictionLoading(true);
 	setPredictions({});
 	setError("");
+	try {
+	  await getJson<{ status: string }>("/health", 2);
+	} catch {
+	  setError("Backend API is warming up. Please wait a moment and try again.");
+	  setPredictionLoading(false);
+	  return;
+	}
 	const outcomes = await Promise.allSettled(districts.map(async (district) => {
-	  const response = await fetch(`${API_ROOT}/api/v1/predictions`, {
-		method: "POST", headers: { "Content-Type": "application/json" },
-		body: JSON.stringify({ district_code: district.district_code, month: selectedMonth }), cache: "no-store",
+	  const prediction = await postJson<Prediction>("/api/v1/predictions", {
+		district_code: district.district_code,
+		month: selectedMonth,
 	  });
-	  if (!response.ok) return null;
-	  return [district.district_code, await response.json() as Prediction] as const;
+	  return [district.district_code, prediction] as const;
 	}));
 	const next: Record<string, Prediction> = {};
 	for (const outcome of outcomes) {

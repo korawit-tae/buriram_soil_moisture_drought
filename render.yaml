@@ -8,7 +8,7 @@ services:
     healthCheckPath: /health
     envVars:
       - key: BDI_CORS_ORIGINS
-        value: "*"
+        value: "*,https://bdi-frontend-b8js0js7b-taeezx44s-projects.vercel.app"
 
   - type: web
     name: buriram-drought-dashboard
