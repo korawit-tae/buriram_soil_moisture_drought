@@ -1,0 +1,5 @@
+﻿year,mask_file,rice_pixel_count,non_rice_pixel_count
+2021,rice_mask_2021.tif,83689747,136073573
+2022,rice_mask_2022.tif,75987872,143775448
+2023,rice_mask_2023.tif,81578434,138184886
+2024,rice_mask_2024.tif,83404835,136358485

@@ -1,0 +1,139 @@
+{
+  "purpose": "Independent station rainfall check for CHIRPS v3 DAILY_RNL and its 3-month precipitation totals; not validation of agricultural drought impact or of the SPI classifier.",
+  "sources": {
+    "tmd_monthly_rainfall_api": "https://data.tmd.go.th/api/ThailandMonthlyRainfall/v1/index.php",
+    "tmd_station_registry": "https://data.tmd.go.th/api/Station/v1/",
+    "chirps_collection": "UCSB-CHC/CHIRPS/V3/DAILY_RNL",
+    "chirps_catalog": "https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHC_CHIRPS_V3_DAILY_RNL"
+  },
+  "evaluation_period": {
+    "start": "2021-01",
+    "end": "2026-10"
+  },
+  "stations": {
+    "48436": {
+      "station_name": "NANG RONG",
+      "province": "บุรีรัมย์",
+      "latitude": 14.583333333333,
+      "longitude": 102.8,
+      "station_type": "สถานีอุตุนิยมวิทยา(อุทก)"
+    },
+    "48437": {
+      "station_name": "BURIRUM",
+      "province": "บุรีรัมย์",
+      "latitude": 15.22575,
+      "longitude": 103.24808333333,
+      "station_type": "สถานีอุตุนิยมวิทยา"
+    }
+  },
+  "station_registry_coordinate_note": "Station coordinates come from the TMD Station API. The monthly rainfall XML reverses its Latitude/Longitude values for the target stations, so those fields were deliberately ignored.",
+  "methods": {
+    "chirps_sampling": "Per-month sum of CHIRPS v3 DAILY_RNL precipitation sampled from the 0.05-degree grid cell containing each TMD station coordinate.",
+    "rolling_3_month": "Sum of the target calendar month and previous two months, matching trailing SPI-3 accumulation.",
+    "validity": "Require at least 90% of expected daily image samples for each CHIRPS month; a 3-month sum is retained only when all three monthly windows meet this threshold. TMD zero rainfall values are retained when the API reports zero rainy days.",
+    "metrics": "Bias is CHIRPS minus TMD; MAE and RMSE are in mm. Pearson r is reported only when both compared series vary and at least two matched months are available."
+  },
+  "coverage": {
+    "tmd_station_month_rows": 140,
+    "tmd_rainfall_present_rows": 140,
+    "chirps_month_present_rows": 140,
+    "chirps_months_meeting_validity": 140,
+    "matched_monthly_station_rows": 140,
+    "matched_3month_station_rows": 140,
+    "pooled_rows_are_not_independent": true
+  },
+  "monthly_metrics": [
+    {
+      "temporal_scale": "monthly_total",
+      "station": "BURIRUM",
+      "n_months": 70,
+      "period_start": "2021-01",
+      "period_end": "2026-10",
+      "mean_tmd_mm": 114.37857142857143,
+      "mean_chirps_mm": 123.58240923810546,
+      "bias_chirps_minus_tmd_mm": 9.203837809534024,
+      "mae_mm": 22.888171796940277,
+      "rmse_mm": 35.85667556501063,
+      "pearson_r": 0.9540316622527797
+    },
+    {
+      "temporal_scale": "monthly_total",
+      "station": "NANG RONG",
+      "n_months": 70,
+      "period_start": "2021-01",
+      "period_end": "2026-10",
+      "mean_tmd_mm": 118.45714285714288,
+      "mean_chirps_mm": 121.24961710938182,
+      "bias_chirps_minus_tmd_mm": 2.7924742522389665,
+      "mae_mm": 24.824434047941182,
+      "rmse_mm": 36.653447983435605,
+      "pearson_r": 0.9456544714635002
+    },
+    {
+      "temporal_scale": "monthly_total",
+      "station": "POOLED_STATIONS_NOT_INDEPENDENT",
+      "n_months": 140,
+      "period_start": "2021-01",
+      "period_end": "2026-10",
+      "mean_tmd_mm": 116.41785714285713,
+      "mean_chirps_mm": 122.41601317374362,
+      "bias_chirps_minus_tmd_mm": 5.998156030886495,
+      "mae_mm": 23.856302922440726,
+      "rmse_mm": 36.257250527645155,
+      "pearson_r": 0.94928731136169
+    }
+  ],
+  "rolling_3month_metrics": [
+    {
+      "temporal_scale": "rolling_3_month_total",
+      "station": "BURIRUM",
+      "n_months": 70,
+      "period_start": "2021-01",
+      "period_end": "2026-10",
+      "mean_tmd_mm": 337.7628571428571,
+      "mean_chirps_mm": 365.45243929332605,
+      "bias_chirps_minus_tmd_mm": 27.68958215046889,
+      "mae_mm": 45.77606921342436,
+      "rmse_mm": 62.48651903152973,
+      "pearson_r": 0.9803260239449247
+    },
+    {
+      "temporal_scale": "rolling_3_month_total",
+      "station": "NANG RONG",
+      "n_months": 70,
+      "period_start": "2021-01",
+      "period_end": "2026-10",
+      "mean_tmd_mm": 349.1114285714285,
+      "mean_chirps_mm": 356.6134571842311,
+      "bias_chirps_minus_tmd_mm": 7.502028612802515,
+      "mae_mm": 46.42006698731272,
+      "rmse_mm": 66.182953348818,
+      "pearson_r": 0.9648207821066334
+    },
+    {
+      "temporal_scale": "rolling_3_month_total",
+      "station": "POOLED_STATIONS_NOT_INDEPENDENT",
+      "n_months": 140,
+      "period_start": "2021-01",
+      "period_end": "2026-10",
+      "mean_tmd_mm": 343.4371428571428,
+      "mean_chirps_mm": 361.03294823877854,
+      "bias_chirps_minus_tmd_mm": 17.595805381635703,
+      "mae_mm": 46.098068100368536,
+      "rmse_mm": 64.3612786333893,
+      "pearson_r": 0.9728164363464479
+    }
+  ],
+  "limitations": [
+    "Two stations are a sparse point sample and cannot establish district-wide or rice-field rainfall accuracy.",
+    "TMD monthly totals and CHIRPS grid-cell values have different spatial support; these metrics characterize agreement, not instrument error alone.",
+    "DAILY_RNL uses ERA5 daily precipitation to partition pentadal CHIRPS-v3 totals; it is not an independent pure satellite daily series.",
+    "Data after October 2026 are excluded to match the verified CHIRPS v3 catalog coverage; later months in the TMD API may be incomplete or provisional.",
+    "A successful rainfall comparison is not field validation of SPI drought classes, soil moisture, rice stress, or yield impact."
+  ],
+  "outputs": {
+    "comparison_csv": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\tmd_station_validation\\tmd_chirps_station_monthly_comparison.csv",
+    "metrics_csv": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\tmd_station_validation\\tmd_chirps_station_validation_metrics.csv",
+    "summary_json": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\tmd_station_validation\\tmd_chirps_station_validation_summary.json"
+  }
+}

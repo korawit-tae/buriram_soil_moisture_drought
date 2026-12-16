@@ -1,0 +1,4 @@
+﻿year,valid_predictions,period_note,predicted_drought_months,predicted_drought_frequency_pct,predicted_class_0_months,predicted_class_0_frequency_pct,predicted_class_1_months,predicted_class_1_frequency_pct,predicted_class_2_months,predicted_class_2_frequency_pct,predicted_class_3_months,predicted_class_3_frequency_pct
+2024,276,Full calendar year,72,26.08695652173913,204,73.91304347826087,52,18.840579710144926,20,7.246376811594203,0,0.0
+2025,276,Full calendar year,32,11.594202898550725,244,88.40579710144928,30,10.869565217391305,2,0.7246376811594203,0,0.0
+2026,230,January-October partial year,29,12.608695652173912,201,87.3913043478261,26,11.304347826086957,3,1.3043478260869565,0,0.0

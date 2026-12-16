@@ -1,0 +1,56 @@
+{
+  "input": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\06_processed\\district_month_rice_weighted.csv",
+  "training_years": [
+    2021,
+    2022,
+    2023
+  ],
+  "evaluation_years": [
+    2024,
+    2025,
+    2026
+  ],
+  "training_samples": 828,
+  "training_districts": 23,
+  "evaluation_samples_by_year": {
+    "2024": 276,
+    "2025": 276,
+    "2026": 230
+  },
+  "features": [
+    "s1_vv_db_rice_weighted_mean",
+    "s1_vh_db_rice_weighted_mean",
+    "s1_vv_vh_linear_ratio_rice_weighted_mean",
+    "ndvi_rice_weighted_mean",
+    "ndmi_rice_weighted_mean",
+    "evi_rice_weighted_mean",
+    "lswi_rice_weighted_mean",
+    "rainfall_30d_mm_rice_weighted_mean",
+    "rainfall_60d_mm_rice_weighted_mean",
+    "rainfall_90d_mm_rice_weighted_mean",
+    "temperature_c_mean_rice_weighted_mean",
+    "temperature_c_max_rice_weighted_mean",
+    "soil_temperature_c_level1_rice_weighted_mean",
+    "potential_evaporation_mm_rice_weighted_mean",
+    "total_evaporation_mm_rice_weighted_mean",
+    "month_sin",
+    "month_cos"
+  ],
+  "excluded_zone": "BOUNDARY_UNALLOCATED",
+  "target": "sm_surface_mean_rice_weighted_mean",
+  "target_interpretation": "SMAP reference, not field measurements",
+  "coverage_rules": {
+    "target_smap_valid_fraction_min": 0.99,
+    "target_smap_observations_min_fraction_of_8_per_day": 0.9,
+    "rainfall_window_valid_days_min_fraction": 0.9,
+    "era5_valid_days_min_fraction": 0.9,
+    "predictor_valid_rice_area_fraction_min": 0.8,
+    "missing_sentinel2_indices": "left as NaN; handled natively by HistGradientBoostingRegressor"
+  },
+  "spatial_validation": "not performed; repeated districts across years mean results assess temporal, not spatial, generalization",
+  "outputs": {
+    "metrics": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\regression_metrics.csv",
+    "predictions": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\heldout_predictions.csv",
+    "model": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\soil_moisture_hist_gradient_boosting.joblib"
+  }
+}

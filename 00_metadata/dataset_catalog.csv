@@ -1,0 +1,9 @@
+dataset,collection_id,band_or_variable,resolution,frequency,available_catalog_end,study_start,study_end,status
+SMAP L4,NASA/SMAP/SPL4SMGP/008,sm_surface; sm_rootzone,11000 m,3-hourly,2026-12-12T22:30:00Z,2021-01-01,2026-12-12,verified_catalog
+CHIRPS v3 Daily, UCSB-CHC/CHIRPS/V3/DAILY_SAT,precipitation,5566 m,daily,2026-10-31T00:00:00Z,2021-01-01,2026-10-31,verified_catalog
+CHIRPS v3 Daily Reanalysis (SPI reference),UCSB-CHC/CHIRPS/V3/DAILY_RNL,precipitation,5566 m,daily,2026-10-31T00:00:00Z,1981-01-01,2026-10-31,verified_catalog_and_export
+ERA5-Land Daily,ECMWF/ERA5_LAND/DAILY_AGGR,temperature_2m; evaporation bands,11132 m,daily,2026-12-07T00:00:00Z,2021-01-01,2026-12-07,verified_catalog
+Sentinel-1 GRD,COPERNICUS/S1_GRD,VV; VH; angle,varies,daily,2026-12-15T08:57:14Z,2021-01-01,2026-12-15,verified_catalog
+Sentinel-2 SR,COPERNICUS/S2_SR_HARMONIZED,B2; B3; B4; B8; B11; B12; SCL,10-60 m,5-day,2026-12-15T07:06:18Z,2021-01-01,2026-12-15,verified_catalog
+SRTM,USGS/SRTMGL1_003,elevation,30 m,static,2000-02-22T00:00:00Z,static,static,verified_catalog
+Administrative boundary,geoBoundaries THA ADM1/ADM2,Buri Ram Province; 23 districts,vector,2019,2019,2019,2019,downloaded

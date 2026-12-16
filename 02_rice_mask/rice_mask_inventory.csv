@@ -1,0 +1,5 @@
+﻿year,mask_file,crs,width,height,resolution_x_deg,resolution_y_deg,rice_pixel_count,non_rice_pixel_count,nodata_pixel_count,rice_area_km2_geodesic,source,class_1,class_0
+2021,rice_mask_2021.tif,EPSG:4326,11911,18453,8.983e-05,8.983e-05,42788983,60978480,116026220,4110.6418213930165,SEAM-Rice10 DOI 10.57760/sciencedb.015nt,paddy rice,non-paddy rice
+2022,rice_mask_2022.tif,EPSG:4326,11911,18453,8.983e-05,8.983e-05,39178460,64589003,116026220,3763.902173698614,SEAM-Rice10 DOI 10.57760/sciencedb.015nt,paddy rice,non-paddy rice
+2023,rice_mask_2023.tif,EPSG:4326,11911,18453,8.983e-05,8.983e-05,37899165,65868298,116026220,3640.992834036062,SEAM-Rice10 DOI 10.57760/sciencedb.015nt,paddy rice,non-paddy rice
+2024,rice_mask_2024.tif,EPSG:4326,11911,18453,8.983e-05,8.983e-05,36960903,66806560,116026220,3550.659942810306,SEAM-Rice10 DOI 10.57760/sciencedb.015nt,paddy rice,non-paddy rice

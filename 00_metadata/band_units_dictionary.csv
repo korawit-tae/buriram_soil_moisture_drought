@@ -1,0 +1,27 @@
+band,unit,scale_or_sign,description
+sm_surface,volume_fraction,none,SMAP surface soil moisture 0-5 cm
+sm_surface_median,volume_fraction,none,monthly median SMAP surface soil moisture
+sm_rootzone_mean,volume_fraction,none,SMAP root-zone soil moisture 0-100 cm
+s1_vv_db,dB,Sentinel-1 GRD terrain-corrected value,ascending IW median
+s1_vh_db,dB,Sentinel-1 GRD terrain-corrected value,ascending IW median
+s1_vv_vh_linear_ratio,dimensionless,10^((VV_dB-VH_dB)/10),Ratio of monthly median backscatter in linear power units
+s1_vv_minus_vh_db,dB,VV_dB - VH_dB,Monthly median polarization difference
+s1_scene_count,scenes,count of ascending IW VV/VH scenes,One value per month
+b2;b3;b4;b8;b11;b12,unitless reflectance,Sentinel-2 SR DN / 10000,Monthly median after SCL cloud/shadow masking
+ndvi;ndmi;evi;lswi,dimensionless,calculated from scaled reflectance,Sentinel-2 monthly indices; masked when denominator is zero or observations are absent
+s2_valid_obs_count,observations,per-pixel count after SCL masking,Zero means no clear valid observations
+s2_scene_count,scenes,Sentinel-2 scenes after CLOUDY_PIXEL_PERCENTAGE filter,One value per month; 0 means no candidate scene
+rainfall_mm,mm/month,CHIRPS daily precipitation summed,monthly precipitation
+rainfall_30d_mm,mm/30-day,CHIRPS daily precipitation summed,30-day total ending month end
+rainfall_60d_mm,mm/60-day,CHIRPS daily precipitation summed,60-day total ending month end
+rainfall_90d_mm,mm/90-day,CHIRPS daily precipitation summed,90-day total ending month end
+chirps_valid_day_count;chirps_valid_days_30d;chirps_valid_days_60d;chirps_valid_days_90d,days,per-pixel CHIRPS daily observation count,Use to identify partial accumulation windows
+smap_valid_obs_count,observations,per-pixel count of monthly SMAP observations,3-hourly source aggregated monthly
+era5_valid_day_count,days,per-pixel count of valid ERA5-Land days,Use to identify incomplete monthly aggregates
+temperature_c_mean,degree_C,K - 273.15,ERA5-Land monthly mean air temperature
+temperature_c_max,degree_C,K - 273.15,ERA5-Land monthly maximum air temperature
+soil_temperature_c_level1,degree_C,K - 273.15,ERA5-Land soil temperature 0-7 cm
+potential_evaporation_mm,mm/month,sum in meters of water multiplied by -1000,ERA5-Land potential evaporation; positive magnitude after reversing negative upward-evaporation convention
+total_evaporation_mm,mm/month,sum in meters of water multiplied by -1000,ERA5-Land total evaporation; positive magnitude after reversing negative evaporation convention
+elevation,m,none,SRTM 30 m
+slope_deg,degree,none,SRTM-derived slope

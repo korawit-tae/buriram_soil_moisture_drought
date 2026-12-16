@@ -1,0 +1,3 @@
+dataset,task_id,description,status,drive_folder,destination_uri
+SRTM elevation and slope,projects/exalted-altar-277406/operations/6DAZNOJULB2WYE4IGSQ7XQBB,buriram_srtm_terrain,SUCCEEDED,buriram_static_validated,https://drive.google.com/#folders/1212SfkWyWaeXtu3ASV5es79LHku2VFQI
+ESA WorldCover 2021,projects/exalted-altar-277406/operations/G6UKWYZAMIICI3MPTWU5DQQ5,buriram_worldcover_2021,SUCCEEDED,buriram_static_validated,https://drive.google.com/#folders/1vpEwQ06DFfLsaGzRsLQiImU18fT8nMQf

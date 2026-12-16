@@ -1,0 +1,428 @@
+{
+  "split_type": "5-fold GroupKFold by district; train years 2021-2023, evaluate years 2024-2026",
+  "fold_count": 5,
+  "district_count": 23,
+  "districts_tested_exactly_once": true,
+  "training_years": [
+    2021,
+    2022,
+    2023
+  ],
+  "evaluation_years": [
+    2024,
+    2025,
+    2026
+  ],
+  "evaluation_samples_by_year": {
+    "2024": 276,
+    "2025": 276,
+    "2026": 230
+  },
+  "target": "relative dryness class derived from monthly SMAP surface soil moisture",
+  "target_interpretation": "Exploratory SMAP-relative dryness proxy; not observed drought impact or an official drought alert class.",
+  "class_definitions": {
+    "0": "normal_or_wetter: SMAP surface soil moisture at or above training month P40",
+    "1": "moderately_dry_relative: between training month P20 and P40",
+    "2": "very_dry_relative: below training month P20",
+    "thresholds": "Estimated separately by calendar month using training districts and years only in each fold."
+  },
+  "features": [
+    "s1_vv_db_rice_weighted_mean",
+    "s1_vh_db_rice_weighted_mean",
+    "s1_vv_vh_linear_ratio_rice_weighted_mean",
+    "ndvi_rice_weighted_mean",
+    "ndmi_rice_weighted_mean",
+    "evi_rice_weighted_mean",
+    "lswi_rice_weighted_mean",
+    "rainfall_30d_mm_rice_weighted_mean",
+    "rainfall_60d_mm_rice_weighted_mean",
+    "rainfall_90d_mm_rice_weighted_mean",
+    "temperature_c_mean_rice_weighted_mean",
+    "temperature_c_max_rice_weighted_mean",
+    "soil_temperature_c_level1_rice_weighted_mean",
+    "potential_evaporation_mm_rice_weighted_mean",
+    "total_evaporation_mm_rice_weighted_mean",
+    "month_sin",
+    "month_cos"
+  ],
+  "target_leakage_controls": [
+    "SMAP target and root-zone SMAP are excluded from predictors.",
+    "Classification thresholds are computed from training data only within each fold."
+  ],
+  "fold_details": {
+    "1": {
+      "heldout_district_codes": [
+        "78962969B25022287440202",
+        "78962969B41390045790021",
+        "78962969B52670203653904",
+        "78962969B74701516685822",
+        "78962969B963450613013"
+      ],
+      "training_district_count": 18,
+      "training_samples": 648,
+      "monthly_smap_thresholds": {
+        "1": {
+          "lower_p20": 0.1446717867443306,
+          "upper_p40": 0.1619462908511099,
+          "training_target_count": 54
+        },
+        "2": {
+          "lower_p20": 0.13464887096510827,
+          "upper_p40": 0.1544270172451567,
+          "training_target_count": 54
+        },
+        "3": {
+          "lower_p20": 0.10637365291050865,
+          "upper_p40": 0.13558515804110058,
+          "training_target_count": 54
+        },
+        "4": {
+          "lower_p20": 0.11322108966993895,
+          "upper_p40": 0.17086555652010704,
+          "training_target_count": 54
+        },
+        "5": {
+          "lower_p20": 0.1869424397349585,
+          "upper_p40": 0.22248543052101954,
+          "training_target_count": 54
+        },
+        "6": {
+          "lower_p20": 0.2336562030372812,
+          "upper_p40": 0.27049223833967495,
+          "training_target_count": 54
+        },
+        "7": {
+          "lower_p20": 0.25452065600766605,
+          "upper_p40": 0.2951043223838804,
+          "training_target_count": 54
+        },
+        "8": {
+          "lower_p20": 0.2505254976851651,
+          "upper_p40": 0.30619922436396396,
+          "training_target_count": 54
+        },
+        "9": {
+          "lower_p20": 0.3302540459688707,
+          "upper_p40": 0.3721587345481407,
+          "training_target_count": 54
+        },
+        "10": {
+          "lower_p20": 0.3444592899473159,
+          "upper_p40": 0.3764111864014988,
+          "training_target_count": 54
+        },
+        "11": {
+          "lower_p20": 0.2751025022920949,
+          "upper_p40": 0.2985581764823842,
+          "training_target_count": 54
+        },
+        "12": {
+          "lower_p20": 0.19528142194346182,
+          "upper_p40": 0.21848791896802328,
+          "training_target_count": 54
+        }
+      }
+    },
+    "2": {
+      "heldout_district_codes": [
+        "78962969B2279704281351",
+        "78962969B40296665264995",
+        "78962969B51110363980363",
+        "78962969B7360435516944",
+        "78962969B95913891709338"
+      ],
+      "training_district_count": 18,
+      "training_samples": 648,
+      "monthly_smap_thresholds": {
+        "1": {
+          "lower_p20": 0.1336561641775726,
+          "upper_p40": 0.15965768990438378,
+          "training_target_count": 54
+        },
+        "2": {
+          "lower_p20": 0.13257714971525833,
+          "upper_p40": 0.15211775051458534,
+          "training_target_count": 54
+        },
+        "3": {
+          "lower_p20": 0.09785301435510321,
+          "upper_p40": 0.13558515804110058,
+          "training_target_count": 54
+        },
+        "4": {
+          "lower_p20": 0.11814123919074243,
+          "upper_p40": 0.17086555652010704,
+          "training_target_count": 54
+        },
+        "5": {
+          "lower_p20": 0.1788312200193224,
+          "upper_p40": 0.2172836791406881,
+          "training_target_count": 54
+        },
+        "6": {
+          "lower_p20": 0.216426222256241,
+          "upper_p40": 0.2450563918197123,
+          "training_target_count": 54
+        },
+        "7": {
+          "lower_p20": 0.24159626369376455,
+          "upper_p40": 0.2725379500734052,
+          "training_target_count": 54
+        },
+        "8": {
+          "lower_p20": 0.23371632685365132,
+          "upper_p40": 0.2910997302426464,
+          "training_target_count": 54
+        },
+        "9": {
+          "lower_p20": 0.31665544217599434,
+          "upper_p40": 0.34864410605930096,
+          "training_target_count": 54
+        },
+        "10": {
+          "lower_p20": 0.3222026040176695,
+          "upper_p40": 0.3614941893933513,
+          "training_target_count": 54
+        },
+        "11": {
+          "lower_p20": 0.27156002510032945,
+          "upper_p40": 0.2897574570489591,
+          "training_target_count": 54
+        },
+        "12": {
+          "lower_p20": 0.18807371140833903,
+          "upper_p40": 0.21689608283408504,
+          "training_target_count": 54
+        }
+      }
+    },
+    "3": {
+      "heldout_district_codes": [
+        "78962969B20413411154684",
+        "78962969B38996553014175",
+        "78962969B50384711100883",
+        "78962969B72418392549656",
+        "78962969B95819884850859"
+      ],
+      "training_district_count": 18,
+      "training_samples": 648,
+      "monthly_smap_thresholds": {
+        "1": {
+          "lower_p20": 0.13371984436294315,
+          "upper_p40": 0.1619462908511099,
+          "training_target_count": 54
+        },
+        "2": {
+          "lower_p20": 0.1335409470032242,
+          "upper_p40": 0.15117743662051786,
+          "training_target_count": 54
+        },
+        "3": {
+          "lower_p20": 0.10053675433703624,
+          "upper_p40": 0.13593591518884154,
+          "training_target_count": 54
+        },
+        "4": {
+          "lower_p20": 0.11322108966993895,
+          "upper_p40": 0.1691580205190866,
+          "training_target_count": 54
+        },
+        "5": {
+          "lower_p20": 0.18241004049712262,
+          "upper_p40": 0.21712778112139838,
+          "training_target_count": 54
+        },
+        "6": {
+          "lower_p20": 0.21894122967958896,
+          "upper_p40": 0.24629615271787936,
+          "training_target_count": 54
+        },
+        "7": {
+          "lower_p20": 0.238412246354435,
+          "upper_p40": 0.2891792205877283,
+          "training_target_count": 54
+        },
+        "8": {
+          "lower_p20": 0.24079087082213793,
+          "upper_p40": 0.2985562707822938,
+          "training_target_count": 54
+        },
+        "9": {
+          "lower_p20": 0.31757812417216214,
+          "upper_p40": 0.35306880333060214,
+          "training_target_count": 54
+        },
+        "10": {
+          "lower_p20": 0.3222026040176695,
+          "upper_p40": 0.36467241327650257,
+          "training_target_count": 54
+        },
+        "11": {
+          "lower_p20": 0.27073787509218283,
+          "upper_p40": 0.2897574570489591,
+          "training_target_count": 54
+        },
+        "12": {
+          "lower_p20": 0.1863465523150102,
+          "upper_p40": 0.21831025732427162,
+          "training_target_count": 54
+        }
+      }
+    },
+    "4": {
+      "heldout_district_codes": [
+        "78962969B34946496747939",
+        "78962969B46029670313066",
+        "78962969B72247490671236",
+        "78962969B90341089131136"
+      ],
+      "training_district_count": 19,
+      "training_samples": 684,
+      "monthly_smap_thresholds": {
+        "1": {
+          "lower_p20": 0.13462037415565326,
+          "upper_p40": 0.15922491406174433,
+          "training_target_count": 57
+        },
+        "2": {
+          "lower_p20": 0.13244596634706485,
+          "upper_p40": 0.1489324909661571,
+          "training_target_count": 57
+        },
+        "3": {
+          "lower_p20": 0.09868460476928344,
+          "upper_p40": 0.12281298551319962,
+          "training_target_count": 57
+        },
+        "4": {
+          "lower_p20": 0.10756620058681118,
+          "upper_p40": 0.16846863493504882,
+          "training_target_count": 57
+        },
+        "5": {
+          "lower_p20": 0.1789248066826813,
+          "upper_p40": 0.21607592242962217,
+          "training_target_count": 57
+        },
+        "6": {
+          "lower_p20": 0.21292029913942478,
+          "upper_p40": 0.2404830585401299,
+          "training_target_count": 57
+        },
+        "7": {
+          "lower_p20": 0.23773994649042052,
+          "upper_p40": 0.2668297832139824,
+          "training_target_count": 57
+        },
+        "8": {
+          "lower_p20": 0.23270972095521986,
+          "upper_p40": 0.27743628364279593,
+          "training_target_count": 57
+        },
+        "9": {
+          "lower_p20": 0.31647209537125526,
+          "upper_p40": 0.3449719624527971,
+          "training_target_count": 57
+        },
+        "10": {
+          "lower_p20": 0.32122490114450586,
+          "upper_p40": 0.3557984736177249,
+          "training_target_count": 57
+        },
+        "11": {
+          "lower_p20": 0.27054235442703595,
+          "upper_p40": 0.2865628420932437,
+          "training_target_count": 57
+        },
+        "12": {
+          "lower_p20": 0.18762893708620015,
+          "upper_p40": 0.2137796930211642,
+          "training_target_count": 57
+        }
+      }
+    },
+    "5": {
+      "heldout_district_codes": [
+        "78962969B33368538988624",
+        "78962969B45886211066420",
+        "78962969B59814899315802",
+        "78962969B83318821115464"
+      ],
+      "training_district_count": 19,
+      "training_samples": 684,
+      "monthly_smap_thresholds": {
+        "1": {
+          "lower_p20": 0.14705411210437777,
+          "upper_p40": 0.16826153941364114,
+          "training_target_count": 57
+        },
+        "2": {
+          "lower_p20": 0.1369602722345736,
+          "upper_p40": 0.15474338104052862,
+          "training_target_count": 57
+        },
+        "3": {
+          "lower_p20": 0.10839451369501583,
+          "upper_p40": 0.13807333610011924,
+          "training_target_count": 57
+        },
+        "4": {
+          "lower_p20": 0.11502967554430878,
+          "upper_p40": 0.18054467127090146,
+          "training_target_count": 57
+        },
+        "5": {
+          "lower_p20": 0.18924481045738029,
+          "upper_p40": 0.21837451233728672,
+          "training_target_count": 57
+        },
+        "6": {
+          "lower_p20": 0.22517639032246475,
+          "upper_p40": 0.2715829678037755,
+          "training_target_count": 57
+        },
+        "7": {
+          "lower_p20": 0.24654635280145723,
+          "upper_p40": 0.2978896326240196,
+          "training_target_count": 57
+        },
+        "8": {
+          "lower_p20": 0.2509408002643817,
+          "upper_p40": 0.30377432994518233,
+          "training_target_count": 57
+        },
+        "9": {
+          "lower_p20": 0.3309827779689695,
+          "upper_p40": 0.36854497631924404,
+          "training_target_count": 57
+        },
+        "10": {
+          "lower_p20": 0.3486408272009869,
+          "upper_p40": 0.37647270039218317,
+          "training_target_count": 57
+        },
+        "11": {
+          "lower_p20": 0.275389397839345,
+          "upper_p40": 0.30155888497344013,
+          "training_target_count": 57
+        },
+        "12": {
+          "lower_p20": 0.2062118870964109,
+          "upper_p40": 0.2214710585861439,
+          "training_target_count": 57
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Classes describe relative low SMAP soil moisture, not verified drought severity or impacts.",
+    "No independent field, crop-damage, or official drought labels are available for this evaluation.",
+    "Spatial folds also use later evaluation years; spatial and temporal generalization are jointly assessed.",
+    "2025-2026 use the 2024 fixed rice mask; 2026 is incomplete.",
+    "Same-month satellite and weather predictors support an experimental nowcast, not advance drought forecasting."
+  ],
+  "outputs": {
+    "metrics": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\relative_dryness_classification\\relative_dryness_classification_metrics.csv",
+    "predictions": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\relative_dryness_classification\\relative_dryness_classification_predictions.csv"
+  }
+}

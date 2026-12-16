@@ -1,0 +1,26 @@
+{
+  "primary_baseline_period_years": [
+    1981,
+    2020
+  ],
+  "alternate_baseline_period_years": [
+    1991,
+    2020
+  ],
+  "common_evaluation_rows": 782,
+  "class_agreement": 0.9565217391304348,
+  "class_agreement_by_year": {
+    "2024": {
+      "common_rows": 276,
+      "agreement": 0.9565217391304348
+    },
+    "2025": {
+      "common_rows": 276,
+      "agreement": 0.9746376811594203
+    },
+    "2026": {
+      "common_rows": 230,
+      "agreement": 0.9347826086956522
+    }
+  }
+}

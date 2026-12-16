@@ -1,0 +1,21 @@
+{
+  "prediction_source": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\spi3_classification_predictions.csv",
+  "baseline_period": "1981-2020",
+  "spatial_evaluation": "out-of-fold by district; trained on 2021-2023 and evaluated in 2024-2026",
+  "prediction_unit": "district-month",
+  "drought_definition": "predicted SPI-3 class >= 1 (SPI <= -1) based on the CHIRPS-derived reference scheme",
+  "warning": "Experimental model outputs only. The classifier underperformed the majority-accuracy baseline and did not detect severe/extreme cases in 2026; do not interpret as validated risk or impact.",
+  "latest_prediction_month": "2026-10",
+  "predictions_by_year": {
+    "2024": 276,
+    "2025": 276,
+    "2026": 230
+  },
+  "outputs": {
+    "district_summary": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_district_risk_figures\\spi3_predicted_district_drought_frequency.csv",
+    "annual_prevalence": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_district_risk_figures\\spi3_predicted_annual_class_prevalence.csv",
+    "prediction_frequency_maps": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_district_risk_figures\\spi3_predicted_district_drought_frequency_maps.png",
+    "annual_prevalence_plot": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_district_risk_figures\\spi3_predicted_annual_class_prevalence.png",
+    "latest_predicted_class_map": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_district_risk_figures\\spi3_predicted_class_map_2026_10.png"
+  }
+}

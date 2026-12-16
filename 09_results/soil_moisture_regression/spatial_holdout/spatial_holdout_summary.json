@@ -1,0 +1,79 @@
+{
+  "split_type": "single fixed spatial holdout",
+  "random_seed": 20261216,
+  "heldout_district_count": 5,
+  "heldout_districts": [
+    {
+      "district_code": "78962969B2279704281351",
+      "district_name": "Non Din Daeng"
+    },
+    {
+      "district_code": "78962969B33368538988624",
+      "district_name": "Prakhon Chai"
+    },
+    {
+      "district_code": "78962969B46029670313066",
+      "district_name": "Krasang"
+    },
+    {
+      "district_code": "78962969B50384711100883",
+      "district_name": "Lahan Sai"
+    },
+    {
+      "district_code": "78962969B95913891709338",
+      "district_name": "Mueang Buri Ram"
+    }
+  ],
+  "training_years": [
+    2021,
+    2022,
+    2023
+  ],
+  "evaluation_years": [
+    2024,
+    2025,
+    2026
+  ],
+  "training_samples": 648,
+  "training_district_count": 18,
+  "evaluation_samples_by_year": {
+    "2024": 60,
+    "2025": 60,
+    "2026": 50
+  },
+  "features": [
+    "s1_vv_db_rice_weighted_mean",
+    "s1_vh_db_rice_weighted_mean",
+    "s1_vv_vh_linear_ratio_rice_weighted_mean",
+    "ndvi_rice_weighted_mean",
+    "ndmi_rice_weighted_mean",
+    "evi_rice_weighted_mean",
+    "lswi_rice_weighted_mean",
+    "rainfall_30d_mm_rice_weighted_mean",
+    "rainfall_60d_mm_rice_weighted_mean",
+    "rainfall_90d_mm_rice_weighted_mean",
+    "temperature_c_mean_rice_weighted_mean",
+    "temperature_c_max_rice_weighted_mean",
+    "soil_temperature_c_level1_rice_weighted_mean",
+    "potential_evaporation_mm_rice_weighted_mean",
+    "total_evaporation_mm_rice_weighted_mean",
+    "month_sin",
+    "month_cos"
+  ],
+  "target": "sm_surface_mean_rice_weighted_mean",
+  "target_interpretation": "SMAP satellite reference, not field measurements",
+  "district_overlap_train_test": [],
+  "year_overlap_train_test": [],
+  "limitations": [
+    "Single randomly selected five-district holdout; results depend on the selected districts.",
+    "Temporal evaluation years are separate from training years, so this tests transfer to new districts and later years together.",
+    "The same 2024 fixed rice mask is used for held-out districts in 2025-2026.",
+    "2026 contains incomplete-year data; coverage filters exclude incomplete months.",
+    "SMAP is a coarse satellite-model reference, not independent field validation."
+  ],
+  "outputs": {
+    "metrics": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\spatial_holdout\\spatial_holdout_metrics.csv",
+    "predictions": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\spatial_holdout\\spatial_holdout_predictions.csv",
+    "model": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\spatial_holdout\\spatial_holdout_model.joblib"
+  }
+}

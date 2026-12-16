@@ -1,0 +1,40 @@
+# Editors and IDEs
+.vs/
+.vscode/
+*.code-workspace
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Node.js / Next.js
+node_modules/
+bdi-frontend/.next/
+bdi-frontend/out/
+
+# Local databases and caches
+*.sqlite
+*.sqlite3
+*.db
+
+# Machine-learning artifacts
+*.joblib
+*.pkl
+*.pickle
+
+# Large geospatial outputs
+*.tif
+*.tiff
+01_boundaries/thailand_adm2.geojson
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!.env.local.example

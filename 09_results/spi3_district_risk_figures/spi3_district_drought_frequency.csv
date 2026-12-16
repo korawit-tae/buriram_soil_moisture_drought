@@ -1,0 +1,162 @@
+﻿period,district_code,district_name,year_start,year_end,valid_months,drought_months_spi_le_minus_1,drought_frequency_pct,class_0_months,class_0_frequency_pct,class_0_label,class_1_months,class_1_frequency_pct,class_1_label,class_2_months,class_2_frequency_pct,class_2_label,class_3_months,class_3_frequency_pct,class_3_label
+2021,78962969B20413411154684,Lam Plai Mat,2021,2021,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2021,78962969B2279704281351,Non Din Daeng,2021,2021,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2021,78962969B25022287440202,Pakham,2021,2021,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,1,8.333333333333334,Severe drought,0,0.0,Extreme drought
+2021,78962969B33368538988624,Prakhon Chai,2021,2021,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2021,78962969B34946496747939,Ban Dan,2021,2021,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2021,78962969B38996553014175,Chamni,2021,2021,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2021,78962969B40296665264995,Ban Mai Chaiyaphot,2021,2021,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2021,78962969B41390045790021,Nong Hong,2021,2021,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2021,78962969B45886211066420,Ban Kruat,2021,2021,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,0,0.0,Moderate drought,1,8.333333333333334,Severe drought,0,0.0,Extreme drought
+2021,78962969B46029670313066,Krasang,2021,2021,12,3,25.0,9,75.0,No drought / near-normal or wetter,3,25.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2021,78962969B50384711100883,Lahan Sai,2021,2021,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2021,78962969B51110363980363,Phlapphla Chai,2021,2021,12,3,25.0,9,75.0,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,1,8.333333333333334,Severe drought,0,0.0,Extreme drought
+2021,78962969B52670203653904,Nang Rong,2021,2021,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2021,78962969B59814899315802,Non Suwan,2021,2021,12,3,25.0,9,75.0,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,1,8.333333333333334,Severe drought,0,0.0,Extreme drought
+2021,78962969B72247490671236,Huai Rat,2021,2021,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2021,78962969B72418392549656,Chaloem Phra Kiat,2021,2021,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2021,78962969B7360435516944,Khu Mueang,2021,2021,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2021,78962969B74701516685822,Phutthaisong,2021,2021,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2021,78962969B83318821115464,Khaen Dong,2021,2021,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2021,78962969B90341089131136,Na Pho,2021,2021,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2021,78962969B95819884850859,Satuek,2021,2021,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,1,8.333333333333334,Severe drought,0,0.0,Extreme drought
+2021,78962969B95913891709338,Mueang Buri Ram,2021,2021,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2021,78962969B963450613013,Nong Ki,2021,2021,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2022,78962969B20413411154684,Lam Plai Mat,2022,2022,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2022,78962969B2279704281351,Non Din Daeng,2022,2022,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2022,78962969B25022287440202,Pakham,2022,2022,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2022,78962969B33368538988624,Prakhon Chai,2022,2022,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2022,78962969B34946496747939,Ban Dan,2022,2022,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,0,0.0,Moderate drought,1,8.333333333333334,Severe drought,0,0.0,Extreme drought
+2022,78962969B38996553014175,Chamni,2022,2022,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2022,78962969B40296665264995,Ban Mai Chaiyaphot,2022,2022,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2022,78962969B41390045790021,Nong Hong,2022,2022,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2022,78962969B45886211066420,Ban Kruat,2022,2022,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2022,78962969B46029670313066,Krasang,2022,2022,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2022,78962969B50384711100883,Lahan Sai,2022,2022,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2022,78962969B51110363980363,Phlapphla Chai,2022,2022,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2022,78962969B52670203653904,Nang Rong,2022,2022,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2022,78962969B59814899315802,Non Suwan,2022,2022,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2022,78962969B72247490671236,Huai Rat,2022,2022,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,0,0.0,Moderate drought,1,8.333333333333334,Severe drought,0,0.0,Extreme drought
+2022,78962969B72418392549656,Chaloem Phra Kiat,2022,2022,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2022,78962969B7360435516944,Khu Mueang,2022,2022,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2022,78962969B74701516685822,Phutthaisong,2022,2022,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2022,78962969B83318821115464,Khaen Dong,2022,2022,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2022,78962969B90341089131136,Na Pho,2022,2022,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2022,78962969B95819884850859,Satuek,2022,2022,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2022,78962969B95913891709338,Mueang Buri Ram,2022,2022,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,0,0.0,Moderate drought,1,8.333333333333334,Severe drought,0,0.0,Extreme drought
+2022,78962969B963450613013,Nong Ki,2022,2022,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2023,78962969B20413411154684,Lam Plai Mat,2023,2023,12,3,25.0,9,75.0,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,2,16.666666666666668,Severe drought,0,0.0,Extreme drought
+2023,78962969B2279704281351,Non Din Daeng,2023,2023,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2023,78962969B25022287440202,Pakham,2023,2023,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2023,78962969B33368538988624,Prakhon Chai,2023,2023,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2023,78962969B34946496747939,Ban Dan,2023,2023,12,3,25.0,9,75.0,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,1,8.333333333333334,Severe drought,0,0.0,Extreme drought
+2023,78962969B38996553014175,Chamni,2023,2023,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2023,78962969B40296665264995,Ban Mai Chaiyaphot,2023,2023,12,3,25.0,9,75.0,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,2,16.666666666666668,Severe drought,0,0.0,Extreme drought
+2023,78962969B41390045790021,Nong Hong,2023,2023,12,3,25.0,9,75.0,No drought / near-normal or wetter,3,25.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2023,78962969B45886211066420,Ban Kruat,2023,2023,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2023,78962969B46029670313066,Krasang,2023,2023,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2023,78962969B50384711100883,Lahan Sai,2023,2023,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2023,78962969B51110363980363,Phlapphla Chai,2023,2023,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2023,78962969B52670203653904,Nang Rong,2023,2023,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2023,78962969B59814899315802,Non Suwan,2023,2023,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2023,78962969B72247490671236,Huai Rat,2023,2023,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,1,8.333333333333334,Severe drought,0,0.0,Extreme drought
+2023,78962969B72418392549656,Chaloem Phra Kiat,2023,2023,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2023,78962969B7360435516944,Khu Mueang,2023,2023,12,3,25.0,9,75.0,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,2,16.666666666666668,Severe drought,0,0.0,Extreme drought
+2023,78962969B74701516685822,Phutthaisong,2023,2023,12,3,25.0,9,75.0,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,2,16.666666666666668,Severe drought,0,0.0,Extreme drought
+2023,78962969B83318821115464,Khaen Dong,2023,2023,12,3,25.0,9,75.0,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,2,16.666666666666668,Severe drought,0,0.0,Extreme drought
+2023,78962969B90341089131136,Na Pho,2023,2023,12,3,25.0,9,75.0,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,2,16.666666666666668,Severe drought,0,0.0,Extreme drought
+2023,78962969B95819884850859,Satuek,2023,2023,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,1,8.333333333333334,Severe drought,0,0.0,Extreme drought
+2023,78962969B95913891709338,Mueang Buri Ram,2023,2023,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2023,78962969B963450613013,Nong Ki,2023,2023,12,3,25.0,9,75.0,No drought / near-normal or wetter,3,25.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2024,78962969B20413411154684,Lam Plai Mat,2024,2024,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2024,78962969B2279704281351,Non Din Daeng,2024,2024,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2024,78962969B25022287440202,Pakham,2024,2024,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2024,78962969B33368538988624,Prakhon Chai,2024,2024,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2024,78962969B34946496747939,Ban Dan,2024,2024,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2024,78962969B38996553014175,Chamni,2024,2024,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2024,78962969B40296665264995,Ban Mai Chaiyaphot,2024,2024,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2024,78962969B41390045790021,Nong Hong,2024,2024,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2024,78962969B45886211066420,Ban Kruat,2024,2024,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2024,78962969B46029670313066,Krasang,2024,2024,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2024,78962969B50384711100883,Lahan Sai,2024,2024,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2024,78962969B51110363980363,Phlapphla Chai,2024,2024,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2024,78962969B52670203653904,Nang Rong,2024,2024,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2024,78962969B59814899315802,Non Suwan,2024,2024,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2024,78962969B72247490671236,Huai Rat,2024,2024,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2024,78962969B72418392549656,Chaloem Phra Kiat,2024,2024,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2024,78962969B7360435516944,Khu Mueang,2024,2024,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2024,78962969B74701516685822,Phutthaisong,2024,2024,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2024,78962969B83318821115464,Khaen Dong,2024,2024,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2024,78962969B90341089131136,Na Pho,2024,2024,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2024,78962969B95819884850859,Satuek,2024,2024,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2024,78962969B95913891709338,Mueang Buri Ram,2024,2024,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2024,78962969B963450613013,Nong Ki,2024,2024,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2025,78962969B20413411154684,Lam Plai Mat,2025,2025,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2025,78962969B2279704281351,Non Din Daeng,2025,2025,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2025,78962969B25022287440202,Pakham,2025,2025,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2025,78962969B33368538988624,Prakhon Chai,2025,2025,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2025,78962969B34946496747939,Ban Dan,2025,2025,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2025,78962969B38996553014175,Chamni,2025,2025,12,1,8.333333333333334,11,91.66666666666667,No drought / near-normal or wetter,1,8.333333333333334,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2025,78962969B40296665264995,Ban Mai Chaiyaphot,2025,2025,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2025,78962969B41390045790021,Nong Hong,2025,2025,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2025,78962969B45886211066420,Ban Kruat,2025,2025,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2025,78962969B46029670313066,Krasang,2025,2025,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2025,78962969B50384711100883,Lahan Sai,2025,2025,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2025,78962969B51110363980363,Phlapphla Chai,2025,2025,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2025,78962969B52670203653904,Nang Rong,2025,2025,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2025,78962969B59814899315802,Non Suwan,2025,2025,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2025,78962969B72247490671236,Huai Rat,2025,2025,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2025,78962969B72418392549656,Chaloem Phra Kiat,2025,2025,12,0,0.0,12,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2025,78962969B7360435516944,Khu Mueang,2025,2025,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2025,78962969B74701516685822,Phutthaisong,2025,2025,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2025,78962969B83318821115464,Khaen Dong,2025,2025,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2025,78962969B90341089131136,Na Pho,2025,2025,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2025,78962969B95819884850859,Satuek,2025,2025,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2025,78962969B95913891709338,Mueang Buri Ram,2025,2025,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2025,78962969B963450613013,Nong Ki,2025,2025,12,2,16.666666666666668,10,83.33333333333333,No drought / near-normal or wetter,2,16.666666666666668,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2026,78962969B20413411154684,Lam Plai Mat,2026,2026,10,2,20.0,8,80.0,No drought / near-normal or wetter,2,20.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2026,78962969B2279704281351,Non Din Daeng,2026,2026,10,0,0.0,10,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2026,78962969B25022287440202,Pakham,2026,2026,10,1,10.0,9,90.0,No drought / near-normal or wetter,1,10.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2026,78962969B33368538988624,Prakhon Chai,2026,2026,10,0,0.0,10,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2026,78962969B34946496747939,Ban Dan,2026,2026,10,4,40.0,6,60.0,No drought / near-normal or wetter,3,30.0,Moderate drought,1,10.0,Severe drought,0,0.0,Extreme drought
+2026,78962969B38996553014175,Chamni,2026,2026,10,1,10.0,9,90.0,No drought / near-normal or wetter,1,10.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2026,78962969B40296665264995,Ban Mai Chaiyaphot,2026,2026,10,2,20.0,8,80.0,No drought / near-normal or wetter,2,20.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2026,78962969B41390045790021,Nong Hong,2026,2026,10,1,10.0,9,90.0,No drought / near-normal or wetter,1,10.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2026,78962969B45886211066420,Ban Kruat,2026,2026,10,0,0.0,10,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2026,78962969B46029670313066,Krasang,2026,2026,10,3,30.0,7,70.0,No drought / near-normal or wetter,2,20.0,Moderate drought,1,10.0,Severe drought,0,0.0,Extreme drought
+2026,78962969B50384711100883,Lahan Sai,2026,2026,10,0,0.0,10,100.0,No drought / near-normal or wetter,0,0.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2026,78962969B51110363980363,Phlapphla Chai,2026,2026,10,1,10.0,9,90.0,No drought / near-normal or wetter,1,10.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2026,78962969B52670203653904,Nang Rong,2026,2026,10,1,10.0,9,90.0,No drought / near-normal or wetter,1,10.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2026,78962969B59814899315802,Non Suwan,2026,2026,10,1,10.0,9,90.0,No drought / near-normal or wetter,1,10.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2026,78962969B72247490671236,Huai Rat,2026,2026,10,4,40.0,6,60.0,No drought / near-normal or wetter,4,40.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2026,78962969B72418392549656,Chaloem Phra Kiat,2026,2026,10,1,10.0,9,90.0,No drought / near-normal or wetter,1,10.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2026,78962969B7360435516944,Khu Mueang,2026,2026,10,4,40.0,6,60.0,No drought / near-normal or wetter,3,30.0,Moderate drought,1,10.0,Severe drought,0,0.0,Extreme drought
+2026,78962969B74701516685822,Phutthaisong,2026,2026,10,4,40.0,6,60.0,No drought / near-normal or wetter,2,20.0,Moderate drought,2,20.0,Severe drought,0,0.0,Extreme drought
+2026,78962969B83318821115464,Khaen Dong,2026,2026,10,6,60.0,4,40.0,No drought / near-normal or wetter,3,30.0,Moderate drought,3,30.0,Severe drought,0,0.0,Extreme drought
+2026,78962969B90341089131136,Na Pho,2026,2026,10,2,20.0,8,80.0,No drought / near-normal or wetter,2,20.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2026,78962969B95819884850859,Satuek,2026,2026,10,5,50.0,5,50.0,No drought / near-normal or wetter,1,10.0,Moderate drought,3,30.0,Severe drought,1,10.0,Extreme drought
+2026,78962969B95913891709338,Mueang Buri Ram,2026,2026,10,2,20.0,8,80.0,No drought / near-normal or wetter,2,20.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2026,78962969B963450613013,Nong Ki,2026,2026,10,2,20.0,8,80.0,No drought / near-normal or wetter,2,20.0,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2021-2026,78962969B20413411154684,Lam Plai Mat,2021,2026,70,10,14.285714285714286,60,85.71428571428571,No drought / near-normal or wetter,8,11.428571428571429,Moderate drought,2,2.857142857142857,Severe drought,0,0.0,Extreme drought
+2021-2026,78962969B2279704281351,Non Din Daeng,2021,2026,70,4,5.714285714285714,66,94.28571428571429,No drought / near-normal or wetter,4,5.714285714285714,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2021-2026,78962969B25022287440202,Pakham,2021,2026,70,3,4.285714285714286,67,95.71428571428571,No drought / near-normal or wetter,2,2.857142857142857,Moderate drought,1,1.4285714285714286,Severe drought,0,0.0,Extreme drought
+2021-2026,78962969B33368538988624,Prakhon Chai,2021,2026,70,2,2.857142857142857,68,97.14285714285714,No drought / near-normal or wetter,2,2.857142857142857,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2021-2026,78962969B34946496747939,Ban Dan,2021,2026,70,13,18.571428571428573,57,81.42857142857143,No drought / near-normal or wetter,10,14.285714285714286,Moderate drought,3,4.285714285714286,Severe drought,0,0.0,Extreme drought
+2021-2026,78962969B38996553014175,Chamni,2021,2026,70,5,7.142857142857143,65,92.85714285714286,No drought / near-normal or wetter,5,7.142857142857143,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2021-2026,78962969B40296665264995,Ban Mai Chaiyaphot,2021,2026,70,11,15.714285714285714,59,84.28571428571429,No drought / near-normal or wetter,9,12.857142857142858,Moderate drought,2,2.857142857142857,Severe drought,0,0.0,Extreme drought
+2021-2026,78962969B41390045790021,Nong Hong,2021,2026,70,8,11.428571428571429,62,88.57142857142857,No drought / near-normal or wetter,8,11.428571428571429,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2021-2026,78962969B45886211066420,Ban Kruat,2021,2026,70,3,4.285714285714286,67,95.71428571428571,No drought / near-normal or wetter,2,2.857142857142857,Moderate drought,1,1.4285714285714286,Severe drought,0,0.0,Extreme drought
+2021-2026,78962969B46029670313066,Krasang,2021,2026,70,12,17.142857142857142,58,82.85714285714286,No drought / near-normal or wetter,11,15.714285714285714,Moderate drought,1,1.4285714285714286,Severe drought,0,0.0,Extreme drought
+2021-2026,78962969B50384711100883,Lahan Sai,2021,2026,70,4,5.714285714285714,66,94.28571428571429,No drought / near-normal or wetter,4,5.714285714285714,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2021-2026,78962969B51110363980363,Phlapphla Chai,2021,2026,70,6,8.571428571428571,64,91.42857142857143,No drought / near-normal or wetter,5,7.142857142857143,Moderate drought,1,1.4285714285714286,Severe drought,0,0.0,Extreme drought
+2021-2026,78962969B52670203653904,Nang Rong,2021,2026,70,4,5.714285714285714,66,94.28571428571429,No drought / near-normal or wetter,4,5.714285714285714,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2021-2026,78962969B59814899315802,Non Suwan,2021,2026,70,5,7.142857142857143,65,92.85714285714286,No drought / near-normal or wetter,4,5.714285714285714,Moderate drought,1,1.4285714285714286,Severe drought,0,0.0,Extreme drought
+2021-2026,78962969B72247490671236,Huai Rat,2021,2026,70,12,17.142857142857142,58,82.85714285714286,No drought / near-normal or wetter,10,14.285714285714286,Moderate drought,2,2.857142857142857,Severe drought,0,0.0,Extreme drought
+2021-2026,78962969B72418392549656,Chaloem Phra Kiat,2021,2026,70,2,2.857142857142857,68,97.14285714285714,No drought / near-normal or wetter,2,2.857142857142857,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought
+2021-2026,78962969B7360435516944,Khu Mueang,2021,2026,70,13,18.571428571428573,57,81.42857142857143,No drought / near-normal or wetter,10,14.285714285714286,Moderate drought,3,4.285714285714286,Severe drought,0,0.0,Extreme drought
+2021-2026,78962969B74701516685822,Phutthaisong,2021,2026,70,13,18.571428571428573,57,81.42857142857143,No drought / near-normal or wetter,9,12.857142857142858,Moderate drought,4,5.714285714285714,Severe drought,0,0.0,Extreme drought
+2021-2026,78962969B83318821115464,Khaen Dong,2021,2026,70,15,21.428571428571427,55,78.57142857142857,No drought / near-normal or wetter,10,14.285714285714286,Moderate drought,5,7.142857142857143,Severe drought,0,0.0,Extreme drought
+2021-2026,78962969B90341089131136,Na Pho,2021,2026,70,11,15.714285714285714,59,84.28571428571429,No drought / near-normal or wetter,9,12.857142857142858,Moderate drought,2,2.857142857142857,Severe drought,0,0.0,Extreme drought
+2021-2026,78962969B95819884850859,Satuek,2021,2026,70,13,18.571428571428573,57,81.42857142857143,No drought / near-normal or wetter,7,10.0,Moderate drought,5,7.142857142857143,Severe drought,1,1.4285714285714286,Extreme drought
+2021-2026,78962969B95913891709338,Mueang Buri Ram,2021,2026,70,10,14.285714285714286,60,85.71428571428571,No drought / near-normal or wetter,9,12.857142857142858,Moderate drought,1,1.4285714285714286,Severe drought,0,0.0,Extreme drought
+2021-2026,78962969B963450613013,Nong Ki,2021,2026,70,9,12.857142857142858,61,87.14285714285714,No drought / near-normal or wetter,9,12.857142857142858,Moderate drought,0,0.0,Severe drought,0,0.0,Extreme drought

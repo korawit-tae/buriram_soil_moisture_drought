@@ -1,0 +1,160 @@
+{
+  "target": "SPI-3 meteorological drought class derived from district-mean CHIRPS v3 DAILY_RNL precipitation",
+  "target_interpretation": "Agreement with district-mean CHIRPS-derived SPI-3; rainfall is averaged over the district polygon, not rice-only pixels, and is not field-verified agricultural drought impact. DAILY_RNL uses ERA5 daily precipitation to partition pentadal CHIRPS-v3 totals.",
+  "spi_reference_period_years": [
+    1981,
+    2020
+  ],
+  "spi_distribution": "Two-parameter gamma fitted by maximum likelihood to positive 3-month rainfall totals; zero-rainfall probability accounted for; transformed to standard normal probabilities.",
+  "minimum_baseline_samples_per_district_calendar_month": 30,
+  "classes": {
+    "0": {
+      "name": "no_meteorological_drought_spi_gt_minus_1",
+      "definition": "SPI > -1.0 (no meteorological drought; includes near-normal/wetter)"
+    },
+    "1": {
+      "name": "moderate_drought_minus_1_to_minus_1_49",
+      "definition": "-1.5 < SPI <= -1.0 (moderate drought)"
+    },
+    "2": {
+      "name": "severe_drought_minus_1_5_to_minus_1_99",
+      "definition": "-2.0 < SPI <= -1.5 (severe drought)"
+    },
+    "3": {
+      "name": "extreme_drought_spi_le_minus_2",
+      "definition": "SPI <= -2.0 (extreme drought)"
+    }
+  },
+  "spatial_temporal_split": "5-fold GroupKFold by district; classifier trains on 2021-2023 and tests only on held-out districts in 2024-2026.",
+  "training_years": [
+    2021,
+    2022,
+    2023
+  ],
+  "evaluation_years": [
+    2024,
+    2025,
+    2026
+  ],
+  "evaluation_samples_by_year": {
+    "2024": 276,
+    "2025": 276,
+    "2026": 230
+  },
+  "valid_spi_labels_by_year": {
+    "2021": 276,
+    "2022": 276,
+    "2023": 276,
+    "2024": 276,
+    "2025": 276,
+    "2026": 230
+  },
+  "evaluation_class_prevalence_by_year": {
+    "2024": {
+      "no_meteorological_drought_spi_gt_minus_1": 252,
+      "moderate_drought_minus_1_to_minus_1_49": 24,
+      "severe_drought_minus_1_5_to_minus_1_99": 0,
+      "extreme_drought_spi_le_minus_2": 0
+    },
+    "2025": {
+      "no_meteorological_drought_spi_gt_minus_1": 249,
+      "moderate_drought_minus_1_to_minus_1_49": 27,
+      "severe_drought_minus_1_5_to_minus_1_99": 0,
+      "extreme_drought_spi_le_minus_2": 0
+    },
+    "2026": {
+      "no_meteorological_drought_spi_gt_minus_1": 183,
+      "moderate_drought_minus_1_to_minus_1_49": 35,
+      "severe_drought_minus_1_5_to_minus_1_99": 11,
+      "extreme_drought_spi_le_minus_2": 1
+    }
+  },
+  "baseline_sensitivity": {
+    "primary_baseline_period_years": [
+      1981,
+      2020
+    ],
+    "alternate_baseline_period_years": [
+      1991,
+      2020
+    ],
+    "common_evaluation_rows": 782,
+    "class_agreement": 0.9565217391304348,
+    "class_agreement_by_year": {
+      "2024": {
+        "common_rows": 276,
+        "agreement": 0.9565217391304348
+      },
+      "2025": {
+        "common_rows": 276,
+        "agreement": 0.9746376811594203
+      },
+      "2026": {
+        "common_rows": 230,
+        "agreement": 0.9347826086956522
+      }
+    }
+  },
+  "references": [
+    {
+      "title": "CHIRPS v3 Daily Reanalysis dataset catalog (Earth Engine)",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHC_CHIRPS_V3_DAILY_RNL",
+      "used_for": "Dataset availability, cadence, native resolution, version, and public-domain terms; daily ERA5 precipitation partitions pentadal CHIRPS-v3 totals."
+    },
+    {
+      "title": "Standardized Precipitation Index User Guide",
+      "citation": "World Meteorological Organization, 2012, WMO-No. 1090.",
+      "url": "https://library.wmo.int/records/item/39629-standardized-precipitation-index-user-guide",
+      "used_for": "SPI method and standard precipitation-deficit interpretation."
+    },
+    {
+      "title": "Standardized Precipitation Index (SPI)",
+      "url": "https://climatedataguide.ucar.edu/climate-data/standardized-precipitation-index-spi",
+      "used_for": "Gamma-distribution method and minimum-length discussion for the reference series."
+    }
+  ],
+  "features": [
+    "s1_vv_db_rice_weighted_mean",
+    "s1_vh_db_rice_weighted_mean",
+    "s1_vv_vh_linear_ratio_rice_weighted_mean",
+    "ndvi_rice_weighted_mean",
+    "ndmi_rice_weighted_mean",
+    "evi_rice_weighted_mean",
+    "lswi_rice_weighted_mean",
+    "temperature_c_mean_rice_weighted_mean",
+    "temperature_c_max_rice_weighted_mean",
+    "soil_temperature_c_level1_rice_weighted_mean",
+    "potential_evaporation_mm_rice_weighted_mean",
+    "total_evaporation_mm_rice_weighted_mean",
+    "month_sin",
+    "month_cos"
+  ],
+  "excluded_predictor_families": [
+    "CHIRPS precipitation, all rainfall windows, rainfall anomaly, SPI and other CHIRPS-derived features",
+    "SMAP soil moisture"
+  ],
+  "coverage_rules": {
+    "label_valid_pixel_fraction_min": 0.9,
+    "valid_CHIRPS_days_min_fraction_of_3_month_window": 0.9,
+    "core_predictor_rice_area_coverage_min": 0.8,
+    "null_label_policy": "Dropped; never imputed"
+  },
+  "limitations": [
+    "CHIRPS v3 DAILY_RNL provides daily precipitation from 1981; this yields a 40-year 1981-2020 baseline, below the 50-year sample recommendation cited in climate literature. Run a 1991-2020 sensitivity analysis and report baseline sensitivity.",
+    "Evaluation is against district-mean CHIRPS-derived SPI-3, not an independent drought-impact or field reference; the target rainfall is not restricted to rice pixels.",
+    "DAILY_RNL uses ERA5 daily precipitation to partition pentadal CHIRPS-v3 totals; results are therefore not independent of that rainfall input, which is not used as a model predictor.",
+    "Same-month Sentinel and ERA5 predictors support nowcasting/agreement, not advance forecasting.",
+    "2025-2026 rice weights use the fixed 2024 rice mask; 2026 CHIRPS v3 DAILY_RNL data end 2026-10-31 in the checked GEE catalog.",
+    "SRTM static terrain features are omitted because the current district-month predictor table has no verified district-level terrain summaries.",
+    "Spatial CV tests new districts and later years jointly; metrics must be read with sample coverage, class prevalence, and baseline results."
+  ],
+  "outputs": {
+    "labels": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\spi3_district_month_labels.csv",
+    "gamma_parameters": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\spi3_gamma_parameters.json",
+    "sensitivity_labels": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\spi3_district_month_labels_1991_2020.csv",
+    "sensitivity_parameters": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\spi3_gamma_parameters_1991_2020.json",
+    "baseline_sensitivity": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\spi3_baseline_sensitivity.json",
+    "metrics": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\spi3_classification_metrics.csv",
+    "predictions": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\spi3_classification_predictions.csv"
+  }
+}

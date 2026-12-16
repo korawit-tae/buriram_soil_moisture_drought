@@ -1,0 +1,226 @@
+{
+  "target": "sm_surface_mean_rice_weighted_mean",
+  "target_interpretation": "SMAP satellite product reference; no in-situ soil-moisture validation available.",
+  "training_years": [
+    2021,
+    2022,
+    2023
+  ],
+  "evaluation_years": [
+    2024,
+    2025,
+    2026
+  ],
+  "outer_validation": "5-fold GroupKFold by district; test years 2024-2026; each district held out once.",
+  "inner_selection": "For each outer fold, select among candidate regressors by 4-fold district GroupKFold rice-area-weighted RMSE using only 2021-2023 rows in outer training districts.",
+  "selection_metric": "Rice-area-weighted RMSE",
+  "features": [
+    "s1_vv_db_rice_weighted_mean",
+    "s1_vh_db_rice_weighted_mean",
+    "s1_vv_vh_linear_ratio_rice_weighted_mean",
+    "ndvi_rice_weighted_mean",
+    "ndmi_rice_weighted_mean",
+    "evi_rice_weighted_mean",
+    "lswi_rice_weighted_mean",
+    "rainfall_30d_mm_rice_weighted_mean",
+    "rainfall_60d_mm_rice_weighted_mean",
+    "rainfall_90d_mm_rice_weighted_mean",
+    "temperature_c_mean_rice_weighted_mean",
+    "temperature_c_max_rice_weighted_mean",
+    "soil_temperature_c_level1_rice_weighted_mean",
+    "potential_evaporation_mm_rice_weighted_mean",
+    "total_evaporation_mm_rice_weighted_mean",
+    "month_sin",
+    "month_cos"
+  ],
+  "candidate_models": [
+    {
+      "name": "hist_gradient_boosting_leaf7",
+      "family": "hist_gradient_boosting",
+      "max_iter": 150,
+      "max_leaf_nodes": 7,
+      "l2_regularization": 1.0
+    },
+    {
+      "name": "hist_gradient_boosting_leaf15",
+      "family": "hist_gradient_boosting",
+      "max_iter": 200,
+      "max_leaf_nodes": 15,
+      "l2_regularization": 2.0
+    },
+    {
+      "name": "extra_trees_leaf2",
+      "family": "extra_trees",
+      "n_estimators": 300,
+      "min_samples_leaf": 2,
+      "max_features": 0.8
+    },
+    {
+      "name": "random_forest_leaf2",
+      "family": "random_forest",
+      "n_estimators": 300,
+      "min_samples_leaf": 2,
+      "max_features": 0.8
+    },
+    {
+      "name": "random_forest_leaf5",
+      "family": "random_forest",
+      "n_estimators": 300,
+      "min_samples_leaf": 5,
+      "max_features": 0.8
+    },
+    {
+      "name": "ridge_alpha10",
+      "family": "ridge",
+      "alpha": 10.0
+    }
+  ],
+  "outer_fold_selection": [
+    {
+      "fold": 1,
+      "train_district_count": 18,
+      "test_district_count": 5,
+      "training_samples": 648,
+      "selected_model": "extra_trees_leaf2",
+      "inner_rice_area_weighted_rmse": 0.03265285536280268
+    },
+    {
+      "fold": 2,
+      "train_district_count": 18,
+      "test_district_count": 5,
+      "training_samples": 648,
+      "selected_model": "extra_trees_leaf2",
+      "inner_rice_area_weighted_rmse": 0.03622851063182585
+    },
+    {
+      "fold": 3,
+      "train_district_count": 18,
+      "test_district_count": 5,
+      "training_samples": 648,
+      "selected_model": "extra_trees_leaf2",
+      "inner_rice_area_weighted_rmse": 0.03592773488149159
+    },
+    {
+      "fold": 4,
+      "train_district_count": 19,
+      "test_district_count": 4,
+      "training_samples": 684,
+      "selected_model": "extra_trees_leaf2",
+      "inner_rice_area_weighted_rmse": 0.03235455427651288
+    },
+    {
+      "fold": 5,
+      "train_district_count": 19,
+      "test_district_count": 4,
+      "training_samples": 684,
+      "selected_model": "extra_trees_leaf2",
+      "inner_rice_area_weighted_rmse": 0.0301741039808317
+    }
+  ],
+  "full_training_selected_model": "extra_trees_leaf2",
+  "full_training_inner_scores": [
+    {
+      "name": "extra_trees_leaf2",
+      "family": "extra_trees",
+      "max_iter": NaN,
+      "max_leaf_nodes": NaN,
+      "l2_regularization": NaN,
+      "inner_rice_area_weighted_rmse": 0.0337444046976269,
+      "inner_rice_area_weighted_mae": 0.02727923538730653,
+      "inner_equal_month_rmse": 0.037248781744618986,
+      "n_estimators": 300.0,
+      "min_samples_leaf": 2.0,
+      "max_features": 0.8,
+      "alpha": NaN
+    },
+    {
+      "name": "random_forest_leaf2",
+      "family": "random_forest",
+      "max_iter": NaN,
+      "max_leaf_nodes": NaN,
+      "l2_regularization": NaN,
+      "inner_rice_area_weighted_rmse": 0.03644746821845106,
+      "inner_rice_area_weighted_mae": 0.028869397401642995,
+      "inner_equal_month_rmse": 0.0417962177404844,
+      "n_estimators": 300.0,
+      "min_samples_leaf": 2.0,
+      "max_features": 0.8,
+      "alpha": NaN
+    },
+    {
+      "name": "hist_gradient_boosting_leaf15",
+      "family": "hist_gradient_boosting",
+      "max_iter": 200.0,
+      "max_leaf_nodes": 15.0,
+      "l2_regularization": 2.0,
+      "inner_rice_area_weighted_rmse": 0.03812901541285582,
+      "inner_rice_area_weighted_mae": 0.030257556843929438,
+      "inner_equal_month_rmse": 0.043018568031016946,
+      "n_estimators": NaN,
+      "min_samples_leaf": NaN,
+      "max_features": NaN,
+      "alpha": NaN
+    },
+    {
+      "name": "random_forest_leaf5",
+      "family": "random_forest",
+      "max_iter": NaN,
+      "max_leaf_nodes": NaN,
+      "l2_regularization": NaN,
+      "inner_rice_area_weighted_rmse": 0.03817804323309227,
+      "inner_rice_area_weighted_mae": 0.030098336370155132,
+      "inner_equal_month_rmse": 0.043923893800620194,
+      "n_estimators": 300.0,
+      "min_samples_leaf": 5.0,
+      "max_features": 0.8,
+      "alpha": NaN
+    },
+    {
+      "name": "hist_gradient_boosting_leaf7",
+      "family": "hist_gradient_boosting",
+      "max_iter": 150.0,
+      "max_leaf_nodes": 7.0,
+      "l2_regularization": 1.0,
+      "inner_rice_area_weighted_rmse": 0.04074977041503569,
+      "inner_rice_area_weighted_mae": 0.032202117039527536,
+      "inner_equal_month_rmse": 0.04639430048790598,
+      "n_estimators": NaN,
+      "min_samples_leaf": NaN,
+      "max_features": NaN,
+      "alpha": NaN
+    },
+    {
+      "name": "ridge_alpha10",
+      "family": "ridge",
+      "max_iter": NaN,
+      "max_leaf_nodes": NaN,
+      "l2_regularization": NaN,
+      "inner_rice_area_weighted_rmse": 0.04840532418661684,
+      "inner_rice_area_weighted_mae": 0.039081311574442466,
+      "inner_equal_month_rmse": 0.056626688935131626,
+      "n_estimators": NaN,
+      "min_samples_leaf": NaN,
+      "max_features": NaN,
+      "alpha": 10.0
+    }
+  ],
+  "evaluation_samples_by_year": {
+    "2024": 276,
+    "2025": 276,
+    "2026": 230
+  },
+  "limitations": [
+    "The reference is coarse-grid SMAP, not field measurements.",
+    "Only 23 districts are available; monthly records are temporally correlated.",
+    "Features summarize the target month, so evaluation is a spatially held-out nowcast/reconstruction, not advance forecasting.",
+    "2026 results cover only eligible months through October."
+  ],
+  "outputs": {
+    "inner_candidate_scores": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\nested_model_benchmark\\nested_inner_model_scores.csv",
+    "outer_fold_selection": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\nested_model_benchmark\\outer_fold_model_selection.csv",
+    "outer_spatial_predictions": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\nested_model_benchmark\\outer_spatial_oof_predictions.csv",
+    "outer_fold_metrics": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\nested_model_benchmark\\outer_spatial_fold_metrics.csv",
+    "pooled_metrics": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\nested_model_benchmark\\outer_spatial_pooled_metrics.csv",
+    "final_selected_model": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\nested_model_benchmark\\soil_moisture_nested_selected_model_2021_2023.joblib"
+  }
+}
