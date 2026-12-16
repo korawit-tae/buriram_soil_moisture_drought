@@ -1,3 +1,4 @@
+import argparse
 import json
 from pathlib import Path
 
@@ -35,7 +36,7 @@ CANDIDATES = [
 ]
 
 
-def make_estimator(config):
+def make_estimator(config, n_jobs=-1):
     family = config["family"]
     if family == "hist_gradient_boosting":
         return HistGradientBoostingRegressor(
@@ -54,7 +55,7 @@ def make_estimator(config):
                 min_samples_leaf=config["min_samples_leaf"],
                 max_features=config["max_features"],
                 random_state=42,
-                n_jobs=-1,
+                n_jobs=n_jobs,
             ),
         )
     if family == "random_forest":
@@ -65,7 +66,7 @@ def make_estimator(config):
                 min_samples_leaf=config["min_samples_leaf"],
                 max_features=config["max_features"],
                 random_state=42,
-                n_jobs=-1,
+                n_jobs=n_jobs,
             ),
         )
     if family == "ridge":
@@ -278,7 +279,7 @@ def run_benchmark():
         "selected_config": full_train_selected,
         "selection_metric": f"four-fold district GroupKFold rice-area-weighted RMSE within {min(TRAINING_YEARS)}-{max(TRAINING_YEARS)} training rows",
         "warning": "Experimental estimate of SMAP reference, not field-validated soil moisture; same-month features make this a nowcast, not a forecast.",
-    }, final_model_path)
+    }, final_model_path, compress=3)
 
     summary = {
         "target": regression.TARGET,
@@ -318,5 +319,41 @@ def run_benchmark():
     print(f"Summary: {summary_path}")
 
 
+def export_final_model_only(candidate_name="extra_trees_leaf2"):
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    samples, features = regression.prepare_samples()
+    training_pool = samples[samples["year"].isin(TRAINING_YEARS)].copy()
+    selected = next((c for c in CANDIDATES if c["name"] == candidate_name), None)
+    if selected is None:
+        raise ValueError(f"Unknown candidate model: {candidate_name}")
+    final_model = make_estimator(selected, n_jobs=1)
+    fit_model(
+        final_model,
+        selected,
+        training_pool[features],
+        training_pool[regression.TARGET].to_numpy(dtype=float),
+        training_pool[regression.AREA_WEIGHT].to_numpy(dtype=float),
+    )
+    train_span = f"{min(TRAINING_YEARS)}_{max(TRAINING_YEARS)}"
+    final_model_path = OUTPUT_DIR / f"soil_moisture_nested_selected_model_{train_span}.joblib"
+    joblib.dump({
+        "model": final_model,
+        "features": features,
+        "target": regression.TARGET,
+        "training_years": TRAINING_YEARS,
+        "selected_config": selected,
+        "selection_metric": f"four-fold district GroupKFold rice-area-weighted RMSE within {min(TRAINING_YEARS)}-{max(TRAINING_YEARS)} training rows",
+        "warning": "Experimental estimate of SMAP reference, not field-validated soil moisture; same-month features make this a nowcast, not a forecast.",
+    }, final_model_path, compress=3)
+    print(f"Saved {candidate_name} ({len(training_pool)} rows) to {final_model_path}")
+
+
 if __name__ == "__main__":
-    run_benchmark()
+    parser = argparse.ArgumentParser(description="Nested spatial benchmark for soil-moisture models.")
+    parser.add_argument("--final-only", action="store_true", help="Fit and save only the final selected candidate model.")
+    parser.add_argument("--candidate", default="extra_trees_leaf2")
+    cli_args = parser.parse_args()
+    if cli_args.final_only:
+        export_final_model_only(cli_args.candidate)
+    else:
+        run_benchmark()

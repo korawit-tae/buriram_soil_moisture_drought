@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: buriram-drought-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: BDI_CORS_ORIGINS
+        value: "*"
+
+  - type: web
+    name: buriram-drought-dashboard
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: bdi-frontend
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: NEXT_PUBLIC_BDI_API_URL
+        # Set this to the public URL of buriram-drought-api (e.g. https://buriram-drought-api.onrender.com)
+        sync: false
