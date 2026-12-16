@@ -8,13 +8,14 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import accuracy_score, confusion_matrix, precision_recall_fscore_support
 from sklearn.model_selection import GroupKFold
 
+import config
 import train_soil_moisture_regression as regression
 
 
 OUTPUT_DIR = regression.OUTPUT_DIR / "relative_dryness_classification"
 N_SPLITS = 5
-TRAINING_YEARS = [2021, 2022, 2023]
-EVALUATION_YEARS = [2024, 2025, 2026]
+TRAINING_YEARS = list(config.TRAIN_YEARS)
+EVALUATION_YEARS = list(config.TEST_YEARS)
 CLASSES = [0, 1, 2]
 CLASS_NAMES = {
     0: "normal_or_wetter",
@@ -268,7 +269,10 @@ def main():
     prediction_frame.to_csv(predictions_path, index=False, encoding="utf-8-sig")
 
     summary = {
-        "split_type": "5-fold GroupKFold by district; train years 2021-2023, evaluate years 2024-2026",
+        "split_type": (
+            f"5-fold GroupKFold by district; train years {min(TRAINING_YEARS)}-{max(TRAINING_YEARS)}, "
+            f"evaluate years {min(EVALUATION_YEARS)}-{max(EVALUATION_YEARS)}"
+        ),
         "fold_count": N_SPLITS,
         "district_count": int(len(districts)),
         "districts_tested_exactly_once": True,

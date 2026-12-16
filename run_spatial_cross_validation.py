@@ -8,13 +8,14 @@ import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.model_selection import GroupKFold
 
+import config
 import train_soil_moisture_regression as regression
 
 
 OUTPUT_DIR = regression.OUTPUT_DIR / "spatial_cross_validation"
 N_SPLITS = 5
-TRAINING_YEARS = [2021, 2022, 2023]
-EVALUATION_YEARS = [2024, 2025, 2026]
+TRAINING_YEARS = list(config.TRAIN_YEARS)
+EVALUATION_YEARS = list(config.TEST_YEARS)
 
 
 def new_model():

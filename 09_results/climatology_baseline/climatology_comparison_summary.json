@@ -1,0 +1,26 @@
+{
+  "input": "06_processed/district_month_rice_weighted.csv",
+  "requested_climatology_window": [
+    2015,
+    2023
+  ],
+  "actual_climatology_years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "climatology_sample_count": 2415,
+  "climatology_district_count": 23,
+  "note": "SMAP L4 is a satellite-assimilated model product, not in-situ field soil moisture. If 2015-2020 SMAP rows are not yet in district_month_rice_weighted.csv, actual_climatology_years reflects the available years (e.g. 2021-2023) and will automatically extend to 2015-2023 after table rebuild.",
+  "outputs": {
+    "monthly_climatology": "09_results/climatology_baseline/climatology_monthly_table.csv",
+    "district_month_climatology": "09_results/climatology_baseline/climatology_district_month_table.csv",
+    "comparison_metrics": "09_results/climatology_baseline/climatology_vs_models_metrics.csv"
+  }
+}

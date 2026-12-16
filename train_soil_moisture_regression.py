@@ -10,6 +10,8 @@ from sklearn.dummy import DummyRegressor
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
+import config
+
 
 ROOT = Path(__file__).resolve().parent
 INPUT = ROOT / "06_processed" / "district_month_rice_weighted.csv"
@@ -140,10 +142,12 @@ def compute_metrics(y_true, y_pred, weights, split, model_name, weighting):
 def main():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     samples, features = prepare_samples()
-    train = samples.loc[samples["year"].between(2021, 2023)].copy()
-    evaluation = samples.loc[samples["year"].between(2024, 2026)].copy()
+    train = samples.loc[samples["year"].isin(config.TRAIN_YEARS)].copy()
+    evaluation = samples.loc[samples["year"].isin(config.TEST_YEARS)].copy()
     if train.empty or evaluation.empty:
-        raise RuntimeError("Expected training years 2021-2023 and evaluation years 2024-2026")
+        raise RuntimeError(
+            f"Expected training years {config.TRAIN_YEARS} and evaluation years {config.TEST_YEARS}"
+        )
     if set(train["year"]).intersection(evaluation["year"]):
         raise RuntimeError("Temporal split leaked a year between train and evaluation")
 
@@ -218,14 +222,14 @@ def main():
         "model": model,
         "features": features,
         "target": TARGET,
-        "training_years": [2021, 2022, 2023],
+        "training_years": list(config.TRAIN_YEARS),
         "description": "Experimental district-month rice-weighted SMAP surface-soil-moisture regression; not field validation.",
     }, model_path)
 
     summary = {
-        "input": str(INPUT),
-        "training_years": [2021, 2022, 2023],
-        "evaluation_years": [2024, 2025, 2026],
+        "input": config.relative_path(INPUT),
+        "training_years": list(config.TRAIN_YEARS),
+        "evaluation_years": list(config.TEST_YEARS),
         "training_samples": int(len(train)),
         "training_districts": int(train["district_code"].nunique()),
         "evaluation_samples_by_year": {
@@ -242,19 +246,26 @@ def main():
             "rainfall_window_valid_days_min_fraction": 0.9,
             "era5_valid_days_min_fraction": 0.9,
             "predictor_valid_rice_area_fraction_min": 0.8,
-            "missing_sentinel2_indices": "left as NaN; handled natively by HistGradientBoostingRegressor",
+            "missing_satellite_indices": "left as NaN (e.g. missing Sentinel-1 in 2015-2016 or cloudy Sentinel-2); handled natively by HistGradientBoostingRegressor",
         },
-        "spatial_validation": "not performed; repeated districts across years mean results assess temporal, not spatial, generalization",
+        "spatial_validation": (
+            "separate scripts (run_spatial_cross_validation.py, run_spatial_holdout.py, "
+            "benchmark_soil_moisture_models_spatial.py); this temporal holdout script assesses "
+            "later-year generalization across the same 23 districts"
+        ),
         "outputs": {
-            "metrics": str(metrics_path),
-            "predictions": str(predictions_path),
-            "model": str(model_path),
+            "metrics": config.relative_path(metrics_path),
+            "predictions": config.relative_path(predictions_path),
+            "model": config.relative_path(model_path),
         },
     }
     summary_path = OUTPUT_DIR / "training_summary.json"
     summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
-    print(f"Training samples: {len(train)} across {train['district_code'].nunique()} districts (2021-2023)")
+    print(
+        f"Training samples: {len(train)} across {train['district_code'].nunique()} districts "
+        f"({config.TRAIN_START_YEAR}-{config.TRAIN_END_YEAR})"
+    )
     print("Held-out samples by year:", summary["evaluation_samples_by_year"])
     for row in metric_rows:
         print(

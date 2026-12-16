@@ -1,6 +1,6 @@
 ﻿fold,train_district_count,test_district_count,training_samples,selected_model,inner_rice_area_weighted_rmse
-1,18,5,648,extra_trees_leaf2,0.03265285536280268
-2,18,5,648,extra_trees_leaf2,0.03622851063182585
-3,18,5,648,extra_trees_leaf2,0.03592773488149159
-4,19,4,684,extra_trees_leaf2,0.03235455427651288
-5,19,4,684,extra_trees_leaf2,0.0301741039808317
+1,18,5,1890,extra_trees_leaf2,0.03320140446605968
+2,18,5,1890,extra_trees_leaf2,0.03690086544897537
+3,18,5,1890,extra_trees_leaf2,0.03465505511615525
+4,19,4,1995,extra_trees_leaf2,0.032814451531199225
+5,19,4,1995,extra_trees_leaf2,0.031049861025796138

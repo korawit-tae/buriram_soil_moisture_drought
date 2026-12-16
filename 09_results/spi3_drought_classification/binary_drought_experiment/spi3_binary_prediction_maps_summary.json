@@ -5,7 +5,7 @@
   "partial_year": "2026 has January-October only",
   "warning": "Experimental predictions. Model accuracy is below the majority baseline in each year; not independently validated or suitable for operational drought alerts.",
   "latest_prediction_month": "2026-10",
-  "latest_districts_predicted_drought": 0,
+  "latest_districts_predicted_drought": 8,
   "district_summary": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\binary_drought_experiment\\spi3_binary_predicted_drought_frequency_by_district.csv",
   "annual_summary": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\binary_drought_experiment\\spi3_binary_predicted_drought_annual_summary.csv",
   "frequency_maps": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\binary_drought_experiment\\spi3_binary_predicted_drought_frequency_maps.png",

@@ -15,6 +15,7 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 PROJECT_DIR = BACKEND_DIR.parent
 sys.path.insert(0, str(PROJECT_DIR))
 
+import config  # noqa: E402
 from app.config import MODEL_PATH  # noqa: E402
 from run_spi3_drought_classification import BASE_FEATURES, OUTPUT_DIR, PREDICTOR_PATH, load_model_samples  # noqa: E402
 
@@ -95,10 +96,12 @@ def train_model(predictor_path: Path, label_path: Path, output_path: Path) -> di
     labels = pd.read_csv(label_path, dtype={"district_code": str})
     labels["month"] = pd.to_datetime(labels["month"], errors="raise")
     samples, features = load_model_samples(labels, predictor_path)
-    train = samples.loc[samples["year"].between(2021, 2023)].copy()
+    train = samples.loc[samples["year"].isin(config.TRAIN_YEARS)].copy()
     train["risk_class"] = train["spi3_class"].astype(int).clip(upper=2)
     if set(train["risk_class"].unique()) != {0, 1, 2}:
-        raise ValueError("Training years 2021-2023 must contain all three supported risk classes")
+        raise ValueError(
+            f"Training years {config.TRAIN_START_YEAR}-{config.TRAIN_END_YEAR} must contain all three supported risk classes"
+        )
 
     candidates = {
         name: _spatial_cv_scores(train, features, name)
@@ -122,14 +125,19 @@ def train_model(predictor_path: Path, label_path: Path, output_path: Path) -> di
         "model_name": f"{selected_name}_spi3_three_level_risk",
         "model_version": "0.2.0",
         "target": "Three ordered risk classes derived from CHIRPS SPI-3; original classes 2 and 3 merged as severe/extreme.",
-        "training_years": [2021, 2022, 2023],
+        "training_years": list(config.TRAIN_YEARS),
         "training_row_count": int(len(train)),
         "training_district_count": int(train["district_code"].nunique()),
         "training_class_counts": {int(key): int(value) for key, value in train["risk_class"].value_counts().sort_index().items()},
         "candidate_grouped_spatial_cv": candidates,
         "selected_model": selected_name,
         "probabilities_calibrated": False,
-        "validation_note": "Candidate selection by five-fold district-grouped cross-validation using only 2021-2023 rows; 2024-2026 were excluded. Probabilities are uncalibrated. Extreme drought is merged into class 2 because no such examples occur in the training years.",
+        "validation_note": (
+            f"Candidate selection by five-fold district-grouped cross-validation using only "
+            f"{config.TRAIN_START_YEAR}-{config.TRAIN_END_YEAR} rows; "
+            f"{min(config.TEST_YEARS)}-{max(config.TEST_YEARS)} were excluded. Probabilities are uncalibrated. "
+            "Extreme drought is merged into class 2 for three-level risk compatibility."
+        ),
     }
     output_path.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(bundle, output_path, compress=3)

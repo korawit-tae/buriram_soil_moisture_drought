@@ -1,4 +1,10 @@
 year,file_id,source_file,source_bytes,source_url,doi,license
+2015,0ac6f8fa7a06e8a93c81888b84f4c1e7,SEAM_Rice10_2015_Thailand.tif,281059612,https://download.scidb.cn/download?fileId=0ac6f8fa7a06e8a93c81888b84f4c1e7,https://doi.org/10.57760/sciencedb.015nt,CC-BY-4.0
+2016,f6736143562ca351d67418885cb4185a,SEAM_Rice10_2016_Thailand.tif,247045193,https://download.scidb.cn/download?fileId=f6736143562ca351d67418885cb4185a,https://doi.org/10.57760/sciencedb.015nt,CC-BY-4.0
+2017,9696d9ab8ee5d65d71b899bd93129487,SEAM_Rice10_2017_Thailand.tif,252309702,https://download.scidb.cn/download?fileId=9696d9ab8ee5d65d71b899bd93129487,https://doi.org/10.57760/sciencedb.015nt,CC-BY-4.0
+2018,47c1ae0b1804ed2c3be53f4acc0f8c42,SEAM_Rice10_2018_Thailand.tif,256749252,https://download.scidb.cn/download?fileId=47c1ae0b1804ed2c3be53f4acc0f8c42,https://doi.org/10.57760/sciencedb.015nt,CC-BY-4.0
+2019,1b7e30aed4ebb7844a29d06cf8c841bb,SEAM_Rice10_2019_Thailand.tif,269332951,https://download.scidb.cn/download?fileId=1b7e30aed4ebb7844a29d06cf8c841bb,https://doi.org/10.57760/sciencedb.015nt,CC-BY-4.0
+2020,c0b2da543a2c302316204cefc92c5f16,SEAM_Rice10_2020_Thailand.tif,266838586,https://download.scidb.cn/download?fileId=c0b2da543a2c302316204cefc92c5f16,https://doi.org/10.57760/sciencedb.015nt,CC-BY-4.0
 2021,98b4d124f126f1109dc5455c6997430b,SEAM_Rice10_2021_Thailand.tif,274010985,https://china.scidb.cn/download?fileId=98b4d124f126f1109dc5455c6997430b,https://doi.org/10.57760/sciencedb.015nt,CC-BY-4.0
 2022,4d92375aa8ff967dd0055fd8d9ef7dcc,SEAM_Rice10_2022_Thailand.tif,277456093,https://china.scidb.cn/download?fileId=4d92375aa8ff967dd0055fd8d9ef7dcc,https://doi.org/10.57760/sciencedb.015nt,CC-BY-4.0
 2023,fa8050451e9b2b1689da636f714f5736,SEAM_Rice10_2023_Thailand.tif,275745923,https://china.scidb.cn/download?fileId=fa8050451e9b2b1689da636f714f5736,https://doi.org/10.57760/sciencedb.015nt,CC-BY-4.0

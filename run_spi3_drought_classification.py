@@ -10,15 +10,17 @@ from sklearn.metrics import confusion_matrix
 from sklearn.model_selection import GroupKFold
 from sklearn.utils.class_weight import compute_sample_weight
 
+import config
+
 
 ROOT = Path(__file__).resolve().parent
 PREDICTOR_PATH = ROOT / "06_processed" / "district_month_rice_weighted.csv"
 PRECIPITATION_PATH = ROOT / "06_processed" / "chirps_3month_district.csv"
 OUTPUT_DIR = ROOT / "09_results" / "spi3_drought_classification"
-BASELINE_START = 1981
-BASELINE_END = 2020
-TRAIN_YEARS = [2021, 2022, 2023]
-TEST_YEARS = [2024, 2025, 2026]
+BASELINE_START = config.SPI_BASELINE_START
+BASELINE_END = config.SPI_BASELINE_END
+TRAIN_YEARS = list(config.TRAIN_YEARS)
+TEST_YEARS = list(config.TEST_YEARS)
 CLASSES = [0, 1, 2, 3]
 CLASS_NAMES = {
     0: "no_meteorological_drought_spi_gt_minus_1",
@@ -43,8 +45,6 @@ BASE_FEATURES = [
     "total_evaporation_mm_rice_weighted_mean",
 ]
 CORE_FEATURE_COVERAGE = {
-    "s1_vv_db_rice_weighted_mean": "s1_vv_db_valid_rice_area_fraction",
-    "s1_vh_db_rice_weighted_mean": "s1_vh_db_valid_rice_area_fraction",
     "temperature_c_mean_rice_weighted_mean": "temperature_c_mean_valid_rice_area_fraction",
 }
 ALL_FEATURE_COVERAGE = {
@@ -176,7 +176,7 @@ def load_model_samples(labels, predictor_path=PREDICTOR_PATH):
         how="left",
         validate="one_to_one",
     )
-    samples = samples.loc[samples["year"].between(2021, 2026)].copy()
+    samples = samples.loc[samples["year"].isin(TRAIN_YEARS + TEST_YEARS)].copy()
     samples["spi3_class"] = pd.to_numeric(samples["spi3_class"], errors="coerce")
     samples["rice_area_stack_grid_km2"] = pd.to_numeric(samples["rice_area_stack_grid_km2"], errors="coerce")
     for feature, coverage_column in ALL_FEATURE_COVERAGE.items():
@@ -247,7 +247,9 @@ def train_evaluate(samples, features):
     train = samples.loc[samples["year"].isin(TRAIN_YEARS)].copy()
     test_pool = samples.loc[samples["year"].isin(TEST_YEARS)].copy()
     if train.empty or test_pool.empty:
-        raise RuntimeError("Need labeled train rows in 2021-2023 and evaluation rows in 2024-2026")
+        raise RuntimeError(
+            f"Need labeled train rows in {min(TRAIN_YEARS)}-{max(TRAIN_YEARS)} and evaluation rows in {min(TEST_YEARS)}-{max(TEST_YEARS)}"
+        )
     if train["spi3_class"].nunique() < 2:
         raise RuntimeError("Training data contain fewer than two SPI drought classes")
     districts = np.array(sorted(samples["district_code"].unique()), dtype=object)
@@ -359,7 +361,7 @@ def main():
     metrics["spi_baseline_period"] = f"{BASELINE_START}-{BASELINE_END}"
     predictions["spi_baseline_period"] = f"{BASELINE_START}-{BASELINE_END}"
 
-    sensitivity_start, sensitivity_end = 1991, 2020
+    sensitivity_start, sensitivity_end = config.SPI_SENSITIVITY_START, config.SPI_SENSITIVITY_END
     sensitivity_labels, sensitivity_parameters = build_spi_labels(
         raw, baseline_start=sensitivity_start, baseline_end=sensitivity_end
     )
@@ -379,9 +381,9 @@ def main():
     metrics.to_csv(metrics_path, index=False, encoding="utf-8-sig")
     predictions.to_csv(predictions_path, index=False, encoding="utf-8-sig")
 
-    base_eval = labels.loc[labels["year"].between(2024, 2026), ["district_code", "month", "spi3_class"]]
+    base_eval = labels.loc[labels["year"].isin(TEST_YEARS), ["district_code", "month", "spi3_class"]]
     sensitivity_eval = sensitivity_labels.loc[
-        sensitivity_labels["year"].between(2024, 2026), ["district_code", "month", "spi3_class"]
+        sensitivity_labels["year"].isin(TEST_YEARS), ["district_code", "month", "spi3_class"]
     ]
     baseline_comparison = base_eval.merge(
         sensitivity_eval, on=["district_code", "month"], suffixes=("_1981_2020", "_1991_2020"), validate="one_to_one"
@@ -421,7 +423,10 @@ def main():
                 3: "SPI <= -2.0 (extreme drought)",
             }.items()
         },
-        "spatial_temporal_split": "5-fold GroupKFold by district; classifier trains on 2021-2023 and tests only on held-out districts in 2024-2026.",
+        "spatial_temporal_split": (
+            f"5-fold GroupKFold by district; classifier trains on {min(TRAIN_YEARS)}-{max(TRAIN_YEARS)} "
+            f"and tests only on held-out districts in {min(TEST_YEARS)}-{max(TEST_YEARS)}."
+        ),
         "training_years": TRAIN_YEARS,
         "evaluation_years": TEST_YEARS,
         "evaluation_samples_by_year": {
@@ -431,7 +436,7 @@ def main():
         },
         "valid_spi_labels_by_year": {
             str(year): int(labels.loc[labels["year"] == year, "spi3_class"].notna().sum())
-            for year in range(2021, 2027)
+            for year in sorted(set(TRAIN_YEARS + TEST_YEARS))
         },
         "evaluation_class_prevalence_by_year": {
             str(year): {

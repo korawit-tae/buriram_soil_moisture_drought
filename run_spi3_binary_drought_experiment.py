@@ -261,7 +261,11 @@ def run_experiment():
         "training_years": TRAIN_YEARS,
         "evaluation_years": TEST_YEARS,
         "positive_definition": "reference SPI-3 class >= 1 (SPI-3 <= -1)",
-        "nested_validation": "5 outer district GroupKFold splits; each outer training set tunes HGB configuration and probability threshold using 4-fold grouped out-of-fold predictions on 2021-2023 only; outer testing is held-out districts in 2024-2026.",
+        "nested_validation": (
+            f"5 outer district GroupKFold splits; each outer training set tunes HGB configuration and "
+            f"probability threshold using 4-fold grouped out-of-fold predictions on {min(TRAIN_YEARS)}-{max(TRAIN_YEARS)} "
+            f"only; outer testing is held-out districts in {min(TEST_YEARS)}-{max(TEST_YEARS)}."
+        ),
         "selection_objective": "Inner-fold binary F1; ties use balanced accuracy, precision, then higher threshold.",
         "candidate_configs": MODEL_CONFIGS,
         "threshold_grid": [float(value) for value in THRESHOLDS],

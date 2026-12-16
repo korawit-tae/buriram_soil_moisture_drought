@@ -9,6 +9,8 @@ import pandas as pd
 from matplotlib.cm import ScalarMappable
 from matplotlib.colors import Normalize
 
+import config
+
 
 ROOT = Path(__file__).resolve().parent
 LABEL_PATH = ROOT / "09_results" / "spi3_drought_classification" / "spi3_district_month_labels.csv"
@@ -214,8 +216,11 @@ def build_prediction_outputs(prediction_path, boundaries, output_dir):
 
     result = {
         "prediction_source": str(prediction_path),
-        "baseline_period": "1981-2020",
-        "spatial_evaluation": "out-of-fold by district; trained on 2021-2023 and evaluated in 2024-2026",
+        "baseline_period": f"{config.SPI_BASELINE_START}-{config.SPI_BASELINE_END}",
+        "spatial_evaluation": (
+            f"out-of-fold by district; trained on {config.TRAIN_START_YEAR}-{config.TRAIN_END_YEAR} "
+            f"and evaluated in {min(config.TEST_YEARS)}-{max(config.TEST_YEARS)}"
+        ),
         "prediction_unit": "district-month",
         "drought_definition": "predicted SPI-3 class >= 1 (SPI <= -1) based on the CHIRPS-derived reference scheme",
         "warning": "Experimental model outputs only. The classifier underperformed the majority-accuracy baseline and did not detect severe/extreme cases in 2026; do not interpret as validated risk or impact.",

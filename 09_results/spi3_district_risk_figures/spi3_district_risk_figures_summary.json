@@ -27,7 +27,7 @@
   "model_prediction_outputs": {
     "prediction_source": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\spi3_classification_predictions.csv",
     "baseline_period": "1981-2020",
-    "spatial_evaluation": "out-of-fold by district; trained on 2021-2023 and evaluated in 2024-2026",
+    "spatial_evaluation": "out-of-fold by district; trained on 2015-2023 and evaluated in 2024-2026",
     "prediction_unit": "district-month",
     "drought_definition": "predicted SPI-3 class >= 1 (SPI <= -1) based on the CHIRPS-derived reference scheme",
     "warning": "Experimental model outputs only. The classifier underperformed the majority-accuracy baseline and did not detect severe/extreme cases in 2026; do not interpret as validated risk or impact.",

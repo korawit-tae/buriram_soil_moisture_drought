@@ -23,8 +23,11 @@ type HistoricalResponse = { total: number; records: HistoricalRecord[] };
 type Prediction = { risk_class: number; risk_level: string; class_probabilities: { class_id: number; risk_level: string; description: string; probability: number }[] };
 type SoilSeries = { month: string; predicted_surface_soil_moisture: number | null; smap_reference_surface_soil_moisture: number | null };
 type Performance = {
-  risk_model: { model_name: string; selected_model: string; metrics: { macro_f1: number; balanced_accuracy: number; accuracy: number; majority_accuracy_baseline: number; confusion_matrix: number[][]; class_f1: Record<string, number>; sample_count: number; grouping: string }; validation_note: string };
-  soil_moisture_model: { model: string; target: string; metrics_by_year: { year: number; weighting: string; n: number; mae: number; rmse: number; r2: number }[] };
+  risk_model: { model_name: string; selected_model: string; training_years?: number[]; metrics: { macro_f1: number; balanced_accuracy: number; accuracy: number; majority_accuracy_baseline: number; confusion_matrix: number[][]; class_f1: Record<string, number>; sample_count: number; grouping: string }; validation_note: string };
+  soil_moisture_model: {
+    model: string; target: string; training_years?: number[];
+    metrics_by_year: { year: number; weighting: string; n: number; mae: number; rmse: number; r2: number; month_climatology_rmse?: number; month_climatology_r2?: number; anomaly_pearson_r?: number | null }[];
+  };
   classification_confusion_matrix_labels: string[];
 };
 
@@ -44,7 +47,7 @@ async function loadResearchRows(): Promise<HistoricalRecord[]> {
   let offset = 0;
   let total = 0;
   do {
-	const result = await getJson<HistoricalResponse>(`/api/v1/historical?from_month=2021-01&to_month=2026-10&limit=${pageSize}&offset=${offset}`);
+	const result = await getJson<HistoricalResponse>(`/api/v1/historical?from_month=2015-04&to_month=2026-10&limit=${pageSize}&offset=${offset}`);
 	collected.push(...result.records);
 	total = result.total;
 	offset += result.records.length;
@@ -165,7 +168,7 @@ export default function Dashboard() {
 	if (!selectedDistrict) return;
 	let active = true;
 	setSoilLoading(true);
-	getJson<{ records: SoilSeries[] }>(`/api/v1/soil-moisture?district_code=${encodeURIComponent(selectedDistrict)}&from_month=2021-01&to_month=2026-10`)
+	getJson<{ records: SoilSeries[] }>(`/api/v1/soil-moisture?district_code=${encodeURIComponent(selectedDistrict)}&from_month=2015-04&to_month=2026-10`)
 	  .then((result) => { if (active) setSoilSeries(result.records); })
 	  .catch(() => { if (active) setSoilSeries([]); })
 	  .finally(() => { if (active) setSoilLoading(false); });
@@ -241,7 +244,7 @@ export default function Dashboard() {
 		  <a href="#district-section"><span>⌂</span> District analysis</a>
 		  <a href="#model-section"><span>⌁</span> Model performance</a>
 		</nav>
-		<div className="sidebar-bottom"><span className="status-dot" /> API connected <small>Experimental research release</small></div>
+		<div className="sidebar-bottom"><span className="status-dot" /> API connected <small>Experimental · ไม่ใช่ระบบเตือนภัย</small></div>
 	  </aside>
 
 	  <section className="main-area" id="overview">
@@ -252,7 +255,7 @@ export default function Dashboard() {
 
 		<div className="content-wrap">
 		  <section className="welcome-row">
-			<div><div className="eyebrow">DISTRICT MONITORING · 2021—2026</div><h1>Buriram Drought Intelligence</h1><p>Explore rainfall, SPI-3 reference records, and experimental satellite-based risk estimates.</p></div>
+			<div><div className="eyebrow">DISTRICT MONITORING · 2015—2026</div><h1>Buriram Drought Intelligence</h1><p>Explore rainfall, SPI-3 reference records, and experimental satellite-based risk estimates.</p></div>
 			<div className="selection-controls">
 			  <label>District<select value={selectedDistrict} onChange={(event) => setSelectedDistrict(event.target.value)}>{districts.map((district) => <option key={district.district_code} value={district.district_code}>{district.district_name}</option>)}</select></label>
 			  <label>Map month<select value={selectedMonth} onChange={(event) => setSelectedMonth(event.target.value)}>{monthOptions.map((month) => <option key={month} value={month}>{month}</option>)}</select></label>
@@ -261,7 +264,7 @@ export default function Dashboard() {
 		  </section>
 
 		  {error && <div className="error-banner" role="alert">{error}<button onClick={() => setError("")}>Dismiss</button></div>}
-		  <div className="research-notice"><span>ⓘ</span><div><strong>Research use only</strong><p>Observed SPI-3 references and same-month model reconstructions are shown separately. The model is not a forecast or operational drought warning; probability scores are uncalibrated.</p></div></div>
+		  <div className="research-notice"><span>ⓘ</span><div><strong>Experimental research only · ไม่ใช่ระบบเตือนภัย (Not an early warning system)</strong><p>Observed SPI-3 references and same-month model reconstructions are shown separately. Results estimate satellite/climate references without field validation; probability scores are uncalibrated and must not be used for operational drought alerts.</p></div></div>
 
 		  <section className="kpi-grid" aria-label="Selected district summary">
 			<article className="kpi-card"><div className="kpi-top"><span>SPI-3 REFERENCE</span><span className="kpi-icon blue">◉</span></div><strong>{metric(selectedRecord?.spi3, 2)}</strong><small>{selectedMonth || "No month"} · CHIRPS-derived</small></article>
@@ -280,12 +283,12 @@ export default function Dashboard() {
 		  </section>
 
 		  <section className="analysis-grid" id="district-section">
-			<article className="panel chart-panel"><div className="panel-heading compact"><div><div className="eyebrow">DISTRICT ANALYSIS · {selectedDistrictRecords[0]?.district_name ?? "—"}</div><h2>Rainfall &amp; SPI-3 history</h2><p>Monthly 3-month rainfall and CHIRPS-derived SPI-3 reference</p></div><span className="range-chip">2021–2026</span></div>
+			<article className="panel chart-panel"><div className="panel-heading compact"><div><div className="eyebrow">DISTRICT ANALYSIS · {selectedDistrictRecords[0]?.district_name ?? "—"}</div><h2>Rainfall &amp; SPI-3 history</h2><p>Monthly 3-month rainfall and CHIRPS-derived SPI-3 reference</p></div><span className="range-chip">2015–2026</span></div>
 			  <div className="chart-area">{chartRows.length ? <ResponsiveContainer width="100%" height="100%"><ComposedChart data={chartRows} margin={{ top: 8, right: 12, bottom: 4, left: -12 }}><CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e9ede8" /><XAxis dataKey="month" tick={{ fontSize: 10 }} interval={Math.max(0, Math.floor(chartRows.length / 9))} /><YAxis yAxisId="rain" tick={{ fontSize: 10 }} /><YAxis yAxisId="spi" orientation="right" domain={[-3, 3]} tick={{ fontSize: 10 }} /><Tooltip /><Legend /><Bar yAxisId="rain" dataKey="rain" name="Rainfall (mm / 3 months)" fill="#91c8ba" radius={[3, 3, 0, 0]} maxBarSize={16} /><Line yAxisId="spi" dataKey="spi" name="SPI-3 reference" stroke="#d27449" strokeWidth={2} dot={false} connectNulls /></ComposedChart></ResponsiveContainer> : <div className="empty-chart">No district records available.</div>}</div>
 			</article>
-			<article className="panel chart-panel"><div className="panel-heading compact"><div><div className="eyebrow">SOIL MOISTURE · {selectedDistrictRecords[0]?.district_name ?? "—"}</div><h2>Model estimate vs SMAP</h2><p>Monthly surface soil moisture series</p></div><span className="range-chip">2021–2026</span></div>
+			<article className="panel chart-panel"><div className="panel-heading compact"><div><div className="eyebrow">SOIL MOISTURE · {selectedDistrictRecords[0]?.district_name ?? "—"}</div><h2>Model estimate vs SMAP</h2><p>Monthly surface soil moisture series</p></div><span className="range-chip">2015–2026</span></div>
 			  <div className="chart-area">{soilLoading ? <div className="empty-chart">Calculating soil-moisture model estimates…</div> : soilSeries.length ? <ResponsiveContainer width="100%" height="100%"><LineChart data={soilSeries} margin={{ top: 8, right: 10, bottom: 4, left: -12 }}><CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e9ede8" /><XAxis dataKey="month" tick={{ fontSize: 10 }} interval={Math.max(0, Math.floor(soilSeries.length / 8))} /><YAxis tick={{ fontSize: 10 }} /><Tooltip /><Legend /><Line dataKey="predicted_surface_soil_moisture" name="Model estimate" stroke="#5d78b5" strokeWidth={2} dot={false} connectNulls /><Line dataKey="smap_reference_surface_soil_moisture" name="SMAP reference" stroke="#d7a747" strokeWidth={1.7} dot={false} connectNulls /></LineChart></ResponsiveContainer> : <div className="empty-chart">Soil-moisture model estimates are unavailable for this district or date range.</div>}</div>
-			  <div className="chart-caption">Experimental estimate of SMAP reference—not field-measured soil moisture or a future forecast.</div>
+			  <div className="chart-caption">Experimental estimate of SMAP reference (model estimates start 2017-02 where Sentinel-1 coverage begins)—not field-measured soil moisture or a future forecast.</div>
 			</article>
 		  </section>
 
@@ -300,9 +303,9 @@ export default function Dashboard() {
 
 		  <section className="panel performance-panel" id="model-section"><div className="panel-heading"><div><div className="eyebrow">VALIDATION · EXPERIMENTAL MODELS</div><h2>Model performance</h2><p>Held-out metrics and grouped spatial cross-validation; targets are satellite-derived references, not field observations.</p></div><span className="range-chip">Research only</span></div>
 			{!performance ? <div className="empty-chart">Model evaluation metrics are unavailable.</div> : <div className="performance-grid">
-			  <div className="performance-block"><h3>Soil moisture · held-out years</h3><p className="metric-context">HistGradientBoosting vs SMAP reference · district-month equal weighting</p><div className="table-scroll"><table><thead><tr><th>Year</th><th>MAE</th><th>RMSE</th><th>R²</th><th>n</th></tr></thead><tbody>{performance.soil_moisture_model.metrics_by_year.filter((row) => row.weighting === "district_month_equal").map((row) => <tr key={row.year}><td>{row.year}{row.year === 2026 ? "*" : ""}</td><td>{metric(row.mae, 3)}</td><td>{metric(row.rmse, 3)}</td><td>{metric(row.r2, 3)}</td><td>{row.n}</td></tr>)}</tbody></table></div><p className="table-footnote">* 2026 includes January–October only. Soil-moisture target is SMAP-derived.</p></div>
-			  <div className="performance-block"><h3>Drought risk · {performance.risk_model.selected_model}</h3><p className="metric-context">Five-fold district-grouped cross-validation · training data 2021–2023</p><div className="score-strip"><span><small>Macro F1</small><strong>{metric(performance.risk_model.metrics.macro_f1, 3)}</strong></span><span><small>Balanced acc.</small><strong>{metric(performance.risk_model.metrics.balanced_accuracy, 3)}</strong></span><span><small>Accuracy</small><strong>{metric(performance.risk_model.metrics.accuracy, 3)}</strong></span></div><p className="metric-context">Accuracy majority baseline: {metric(performance.risk_model.metrics.majority_accuracy_baseline, 3)} · {performance.risk_model.metrics.sample_count} spatial OOF rows</p>
-				<div className="matrix-wrap"><div className="matrix-title">Confusion matrix <span>Rows: observed · Columns: predicted</span></div><table className="matrix-table"><thead><tr><th></th><th>Low</th><th>Moderate</th><th>High*</th></tr></thead><tbody>{performance.risk_model.metrics.confusion_matrix.map((row, rowIndex) => <tr key={rowIndex}><th>{["Low", "Mod.", "High*"][rowIndex]}</th>{row.map((count, colIndex) => <td className={rowIndex === colIndex ? "matrix-diagonal" : ""} key={colIndex}>{count}</td>)}</tr>)}</tbody></table><p className="table-footnote">* High merges severe/extreme; no extreme class was present in training years. Scores are not calibrated and model performance is not operationally validated.</p></div>
+			  <div className="performance-block"><h3>Soil moisture · held-out years</h3><p className="metric-context">HistGradientBoosting vs SMAP reference · training data {performance.soil_moisture_model.training_years?.length ? `${performance.soil_moisture_model.training_years[0]}–${performance.soil_moisture_model.training_years.at(-1)}` : "2015–2023"} · rice-area weighted</p><div className="table-scroll"><table><thead><tr><th>Year</th><th>RMSE</th><th>R²</th><th>Clim. RMSE</th><th>Anom r</th><th>n</th></tr></thead><tbody>{performance.soil_moisture_model.metrics_by_year.filter((row) => row.weighting === "rice_area_weighted").map((row) => <tr key={row.year}><td>{row.year}{row.year === 2026 ? "*" : ""}</td><td>{metric(row.rmse, 3)}</td><td>{metric(row.r2, 3)}</td><td>{metric(row.month_climatology_rmse, 3)}</td><td>{metric(row.anomaly_pearson_r, 3)}</td><td>{row.n}</td></tr>)}</tbody></table></div><p className="table-footnote">* 2026 includes January–October only. Clim. RMSE is the 2015–2023 monthly SMAP climatology; target is SMAP L4 (model-assimilated product, not field soil moisture).</p></div>
+			  <div className="performance-block"><h3>Drought risk · {performance.risk_model.selected_model}</h3><p className="metric-context">Five-fold district-grouped cross-validation · training data {performance.risk_model.training_years?.length ? `${performance.risk_model.training_years[0]}–${performance.risk_model.training_years.at(-1)}` : "2015–2023"}</p><div className="score-strip"><span><small>Macro F1</small><strong>{metric(performance.risk_model.metrics.macro_f1, 3)}</strong></span><span><small>Balanced acc.</small><strong>{metric(performance.risk_model.metrics.balanced_accuracy, 3)}</strong></span><span><small>Accuracy</small><strong>{metric(performance.risk_model.metrics.accuracy, 3)}</strong></span></div><p className="metric-context">Accuracy majority baseline: {metric(performance.risk_model.metrics.majority_accuracy_baseline, 3)} · {performance.risk_model.metrics.sample_count} spatial OOF rows</p>
+				<div className="matrix-wrap"><div className="matrix-title">Confusion matrix <span>Rows: observed · Columns: predicted</span></div><table className="matrix-table"><thead><tr><th></th><th>Low</th><th>Moderate</th><th>High*</th></tr></thead><tbody>{performance.risk_model.metrics.confusion_matrix.map((row, rowIndex) => <tr key={rowIndex}><th>{["Low", "Mod.", "High*"][rowIndex]}</th>{row.map((count, colIndex) => <td className={rowIndex === colIndex ? "matrix-diagonal" : ""} key={colIndex}>{count}</td>)}</tr>)}</tbody></table><p className="table-footnote">* High merges severe (-2.0 &lt; SPI ≤ -1.5) and extreme (SPI ≤ -2.0) drought classes. Scores are uncalibrated and not operationally validated.</p></div>
 			  </div>
 			</div>}
 		  </section>

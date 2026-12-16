@@ -25,8 +25,14 @@
       "definition": "SPI <= -2.0 (extreme drought)"
     }
   },
-  "spatial_temporal_split": "5-fold GroupKFold by district; classifier trains on 2021-2023 and tests only on held-out districts in 2024-2026.",
+  "spatial_temporal_split": "5-fold GroupKFold by district; classifier trains on 2015-2023 and tests only on held-out districts in 2024-2026.",
   "training_years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
     2021,
     2022,
     2023
@@ -42,6 +48,12 @@
     "2026": 230
   },
   "valid_spi_labels_by_year": {
+    "2015": 276,
+    "2016": 276,
+    "2017": 276,
+    "2018": 276,
+    "2019": 276,
+    "2020": 276,
     "2021": 276,
     "2022": 276,
     "2023": 276,

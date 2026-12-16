@@ -7,14 +7,15 @@ import numpy as np
 from sklearn.dummy import DummyRegressor
 from sklearn.ensemble import HistGradientBoostingRegressor
 
+import config
 import train_soil_moisture_regression as regression
 
 
 OUTPUT_DIR = regression.OUTPUT_DIR / "spatial_holdout"
 RANDOM_SEED = 20261216
 HELDOUT_DISTRICT_COUNT = 5
-TRAINING_YEARS = [2021, 2022, 2023]
-EVALUATION_YEARS = [2024, 2025, 2026]
+TRAINING_YEARS = list(config.TRAIN_YEARS)
+EVALUATION_YEARS = list(config.TEST_YEARS)
 
 
 def choose_heldout_districts(district_codes):

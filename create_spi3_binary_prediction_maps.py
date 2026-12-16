@@ -9,6 +9,8 @@ import pandas as pd
 from matplotlib.cm import ScalarMappable
 from matplotlib.colors import Normalize
 
+import config
+
 
 ROOT = Path(__file__).resolve().parent
 PREDICTION_PATH = (
@@ -46,7 +48,7 @@ def create_maps(prediction_path, boundary_path, output_dir):
     if set(predictions["district_code"]) != set(boundaries["district_code"]):
         raise ValueError("Binary prediction district IDs do not match district boundary IDs")
 
-    periods = [(str(year), year) for year in (2024, 2025, 2026)] + [("2024-2026", None)]
+    periods = [(str(year), year) for year in config.TEST_YEARS] + [(f"{min(config.TEST_YEARS)}-{max(config.TEST_YEARS)}", None)]
     rows = []
     for period, year in periods:
         subset = predictions if year is None else predictions.loc[predictions["year"].eq(year)]

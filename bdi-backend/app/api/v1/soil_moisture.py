@@ -12,7 +12,12 @@ from app.database.repositories import query_district_features
 from app.services.feature_service import prepare_model_features
 
 router = APIRouter(prefix="/soil-moisture", tags=["soil moisture"])
-SOIL_MODEL_PATH = PROJECT_DIR / "09_results" / "soil_moisture_regression" / "nested_model_benchmark" / "soil_moisture_nested_selected_model_2021_2023.joblib"
+_NESTED_DIR = PROJECT_DIR / "09_results" / "soil_moisture_regression" / "nested_model_benchmark"
+SOIL_MODEL_PATH = (
+    _NESTED_DIR / "soil_moisture_nested_selected_model_2015_2023.joblib"
+    if (_NESTED_DIR / "soil_moisture_nested_selected_model_2015_2023.joblib").is_file()
+    else _NESTED_DIR / "soil_moisture_nested_selected_model_2021_2023.joblib"
+)
 
 
 @lru_cache(maxsize=1)
@@ -29,7 +34,7 @@ def _load_soil_model(path: str) -> dict[str, Any]:
 @router.get("")
 def read_soil_moisture(
     district_code: str = Query(min_length=1, max_length=64),
-    from_month: str = Query(default="2021-01", pattern=r"^\d{4}-(0[1-9]|1[0-2])$"),
+    from_month: str = Query(default="2015-04", pattern=r"^\d{4}-(0[1-9]|1[0-2])$"),
     to_month: str = Query(default="2026-10", pattern=r"^\d{4}-(0[1-9]|1[0-2])$"),
 ):
     if from_month > to_month:

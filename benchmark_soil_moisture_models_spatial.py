@@ -16,12 +16,13 @@ from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
+import config
 import train_soil_moisture_regression as regression
 
 
 OUTPUT_DIR = regression.OUTPUT_DIR / "nested_model_benchmark"
-TRAINING_YEARS = [2021, 2022, 2023]
-EVALUATION_YEARS = [2024, 2025, 2026]
+TRAINING_YEARS = list(config.TRAIN_YEARS)
+EVALUATION_YEARS = list(config.TEST_YEARS)
 OUTER_SPLITS = 5
 INNER_SPLITS = 4
 CANDIDATES = [
@@ -47,7 +48,7 @@ def make_estimator(config):
         )
     if family == "extra_trees":
         return make_pipeline(
-            SimpleImputer(strategy="median"),
+            SimpleImputer(strategy="median", keep_empty_features=True),
             ExtraTreesRegressor(
                 n_estimators=config["n_estimators"],
                 min_samples_leaf=config["min_samples_leaf"],
@@ -58,7 +59,7 @@ def make_estimator(config):
         )
     if family == "random_forest":
         return make_pipeline(
-            SimpleImputer(strategy="median"),
+            SimpleImputer(strategy="median", keep_empty_features=True),
             RandomForestRegressor(
                 n_estimators=config["n_estimators"],
                 min_samples_leaf=config["min_samples_leaf"],
@@ -68,7 +69,11 @@ def make_estimator(config):
             ),
         )
     if family == "ridge":
-        return make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), Ridge(alpha=config["alpha"]))
+        return make_pipeline(
+            SimpleImputer(strategy="median", keep_empty_features=True),
+            StandardScaler(),
+            Ridge(alpha=config["alpha"]),
+        )
     raise ValueError(f"Unsupported model family: {family}")
 
 
@@ -263,14 +268,15 @@ def run_benchmark():
         training_pool[regression.TARGET].to_numpy(dtype=float),
         training_pool[regression.AREA_WEIGHT].to_numpy(dtype=float),
     )
-    final_model_path = OUTPUT_DIR / "soil_moisture_nested_selected_model_2021_2023.joblib"
+    train_span = f"{min(TRAINING_YEARS)}_{max(TRAINING_YEARS)}"
+    final_model_path = OUTPUT_DIR / f"soil_moisture_nested_selected_model_{train_span}.joblib"
     joblib.dump({
         "model": final_model,
         "features": features,
         "target": regression.TARGET,
         "training_years": TRAINING_YEARS,
         "selected_config": full_train_selected,
-        "selection_metric": "four-fold district GroupKFold rice-area-weighted RMSE within 2021-2023 training rows",
+        "selection_metric": f"four-fold district GroupKFold rice-area-weighted RMSE within {min(TRAINING_YEARS)}-{max(TRAINING_YEARS)} training rows",
         "warning": "Experimental estimate of SMAP reference, not field-validated soil moisture; same-month features make this a nowcast, not a forecast.",
     }, final_model_path)
 
@@ -279,8 +285,8 @@ def run_benchmark():
         "target_interpretation": "SMAP satellite product reference; no in-situ soil-moisture validation available.",
         "training_years": TRAINING_YEARS,
         "evaluation_years": EVALUATION_YEARS,
-        "outer_validation": "5-fold GroupKFold by district; test years 2024-2026; each district held out once.",
-        "inner_selection": "For each outer fold, select among candidate regressors by 4-fold district GroupKFold rice-area-weighted RMSE using only 2021-2023 rows in outer training districts.",
+        "outer_validation": f"5-fold GroupKFold by district; test years {min(EVALUATION_YEARS)}-{max(EVALUATION_YEARS)}; each district held out once.",
+        "inner_selection": f"For each outer fold, select among candidate regressors by 4-fold district GroupKFold rice-area-weighted RMSE using only {min(TRAINING_YEARS)}-{max(TRAINING_YEARS)} rows in outer training districts.",
         "selection_metric": "Rice-area-weighted RMSE",
         "features": features,
         "candidate_models": CANDIDATES,

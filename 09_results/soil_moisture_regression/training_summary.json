@@ -1,6 +1,12 @@
 {
-  "input": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\06_processed\\district_month_rice_weighted.csv",
+  "input": "06_processed/district_month_rice_weighted.csv",
   "training_years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
     2021,
     2022,
     2023
@@ -10,7 +16,7 @@
     2025,
     2026
   ],
-  "training_samples": 828,
+  "training_samples": 2415,
   "training_districts": 23,
   "evaluation_samples_by_year": {
     "2024": 276,
@@ -45,12 +51,12 @@
     "rainfall_window_valid_days_min_fraction": 0.9,
     "era5_valid_days_min_fraction": 0.9,
     "predictor_valid_rice_area_fraction_min": 0.8,
-    "missing_sentinel2_indices": "left as NaN; handled natively by HistGradientBoostingRegressor"
+    "missing_satellite_indices": "left as NaN (e.g. missing Sentinel-1 in 2015-2016 or cloudy Sentinel-2); handled natively by HistGradientBoostingRegressor"
   },
-  "spatial_validation": "not performed; repeated districts across years mean results assess temporal, not spatial, generalization",
+  "spatial_validation": "separate scripts (run_spatial_cross_validation.py, run_spatial_holdout.py, benchmark_soil_moisture_models_spatial.py); this temporal holdout script assesses later-year generalization across the same 23 districts",
   "outputs": {
-    "metrics": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\regression_metrics.csv",
-    "predictions": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\heldout_predictions.csv",
-    "model": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\soil_moisture_hist_gradient_boosting.joblib"
+    "metrics": "09_results/soil_moisture_regression/regression_metrics.csv",
+    "predictions": "09_results/soil_moisture_regression/heldout_predictions.csv",
+    "model": "09_results/soil_moisture_regression/soil_moisture_hist_gradient_boosting.joblib"
   }
 }

@@ -25,6 +25,12 @@
     }
   ],
   "training_years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
     2021,
     2022,
     2023
@@ -34,7 +40,7 @@
     2025,
     2026
   ],
-  "training_samples": 648,
+  "training_samples": 1890,
   "training_district_count": 18,
   "evaluation_samples_by_year": {
     "2024": 60,
