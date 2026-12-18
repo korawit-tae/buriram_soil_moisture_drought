@@ -1,0 +1,38 @@
+{
+  "freeze_status": "frozen_evidence",
+  "description": "Checksum manifest for the completed Experiment V2 outputs; do not overwrite these files.",
+  "files": {
+    "experiment_v2_comparison.csv": {
+      "sha256": "821bbf0ce2a6e6a2bd3d1d7a1bed0205ac9dd37ebc9a660990e3fac47f4a8947",
+      "size_bytes": 7501
+    },
+    "experiment_v2_spatial_fold_metrics.csv": {
+      "sha256": "eefc5f64489a747a2e6d20e7cde2f0efcfe43446a99cd8cf2453611571a15aa7",
+      "size_bytes": 8266
+    },
+    "experiment_v2_predictions.csv": {
+      "sha256": "b00fd2cdd2838ac399fac1bcafad2d6563eb62d3139fc3d169b0d546b6c5e9df",
+      "size_bytes": 3838821
+    },
+    "locked_train_test_spatial_folds.csv": {
+      "sha256": "9a53bd6a8e990a6dd01700f1d90a1be68fbf3c8616827cef9f0894abe1796903",
+      "size_bytes": 478196
+    },
+    "locked_spatial_blocks.csv": {
+      "sha256": "c4ea381e0e59e6542c991fac8bde42590225faec90829d4ab6d699d28aa5e98f",
+      "size_bytes": 1395
+    },
+    "experiment_v2_train_only_bias_calibration.csv": {
+      "sha256": "fcb2423fd9978e57052fdae9c794b83e9a38c7a33669bb28a484f46b84c01b22",
+      "size_bytes": 1593
+    },
+    "experiment_v2_bias_calibration_oof_predictions.csv": {
+      "sha256": "e05141f7eaff313da19970a512bd2438de1bcf34c395eeacef21262efc432782",
+      "size_bytes": 4767815
+    },
+    "experiment_v2_protocol.json": {
+      "sha256": "f4847e4a9d680568f22348c4d912a96949aa34f46fc8c88d24dfa90b2eecc900",
+      "size_bytes": 4279
+    }
+  }
+}

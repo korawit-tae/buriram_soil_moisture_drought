@@ -1,0 +1,159 @@
+{
+  "status": "training_oof_error_analysis_only",
+  "temporal_holdout_evaluated": false,
+  "v3_status": "precision_floors_not_met_on_training_oof",
+  "precision_floors": {
+    "moderate": 0.4,
+    "high": 0.25
+  },
+  "decision_rule": "Unthresholded argmax of saved rolling temporal OOF probabilities; no threshold search, model fitting, or holdout use in this analysis.",
+  "training_years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "oof_validation_years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "oof_rows_per_model": {
+    "hist_gradient_boosting_balanced": 2208,
+    "hist_gradient_boosting_cost_1_2_4": 2208,
+    "hist_gradient_boosting_unweighted": 2208,
+    "random_forest_balanced_subsample": 2208,
+    "random_forest_cost_1_2_4": 2208
+  },
+  "primary_training_label_counts": {
+    "low": 2126,
+    "moderate": 196,
+    "high": 162
+  },
+  "rolling_oof_label_counts_per_model": {
+    "low": 1911,
+    "moderate": 175,
+    "high": 122
+  },
+  "moderate_high_error_summary_unthresholded_argmax": [
+    {
+      "model": "hist_gradient_boosting_balanced",
+      "sample_count": 2208,
+      "moderate_support": 175,
+      "moderate_predicted_low_count": 168,
+      "moderate_predicted_low_rate": 0.96,
+      "high_support": 122,
+      "high_predicted_moderate_count": 6,
+      "high_predicted_moderate_rate": 0.04918032786885246,
+      "high_predicted_low_count": 115,
+      "high_predicted_low_rate": 0.9426229508196722,
+      "decision_rule": "unthresholded_argmax"
+    },
+    {
+      "model": "hist_gradient_boosting_cost_1_2_4",
+      "sample_count": 2208,
+      "moderate_support": 175,
+      "moderate_predicted_low_count": 175,
+      "moderate_predicted_low_rate": 1.0,
+      "high_support": 122,
+      "high_predicted_moderate_count": 4,
+      "high_predicted_moderate_rate": 0.03278688524590164,
+      "high_predicted_low_count": 118,
+      "high_predicted_low_rate": 0.9672131147540983,
+      "decision_rule": "unthresholded_argmax"
+    },
+    {
+      "model": "hist_gradient_boosting_unweighted",
+      "sample_count": 2208,
+      "moderate_support": 175,
+      "moderate_predicted_low_count": 174,
+      "moderate_predicted_low_rate": 0.9942857142857143,
+      "high_support": 122,
+      "high_predicted_moderate_count": 0,
+      "high_predicted_moderate_rate": 0.0,
+      "high_predicted_low_count": 122,
+      "high_predicted_low_rate": 1.0,
+      "decision_rule": "unthresholded_argmax"
+    },
+    {
+      "model": "random_forest_balanced_subsample",
+      "sample_count": 2208,
+      "moderate_support": 175,
+      "moderate_predicted_low_count": 167,
+      "moderate_predicted_low_rate": 0.9542857142857143,
+      "high_support": 122,
+      "high_predicted_moderate_count": 8,
+      "high_predicted_moderate_rate": 0.06557377049180328,
+      "high_predicted_low_count": 114,
+      "high_predicted_low_rate": 0.9344262295081968,
+      "decision_rule": "unthresholded_argmax"
+    },
+    {
+      "model": "random_forest_cost_1_2_4",
+      "sample_count": 2208,
+      "moderate_support": 175,
+      "moderate_predicted_low_count": 168,
+      "moderate_predicted_low_rate": 0.96,
+      "high_support": 122,
+      "high_predicted_moderate_count": 8,
+      "high_predicted_moderate_rate": 0.06557377049180328,
+      "high_predicted_low_count": 114,
+      "high_predicted_low_rate": 0.9344262295081968,
+      "decision_rule": "unthresholded_argmax"
+    }
+  ],
+  "primary_vs_alternate_spi_baseline_training_agreement": {
+    "common_rows": 2484,
+    "agreement": 0.9637681159420289,
+    "agreement_by_class": {
+      "high": 0.9197530864197531,
+      "low": 0.9854186265286924,
+      "moderate": 0.7653061224489796
+    }
+  },
+  "interpretation_limits": [
+    "The saved OOF probabilities use satellite/environment predictors, but this analysis does not estimate causal feature effects or prove feature insufficiency.",
+    "SPI boundary proximity and agreement between two climatology periods measure label sensitivity, not calibrated label-error probabilities.",
+    "CHIRPS SPI-3 is a rainfall-derived reference, not an independent field or agricultural-impact truth; the existing two-station rainfall comparison is not district-level SPI validation.",
+    "Do not promote this classifier or infer performance on 2024-2026 from this training-only analysis."
+  ],
+  "v3_inputs_sha256": {
+    "rolling_temporal_oof_probabilities": {
+      "path": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\moderate_high_recall_temporal_experiment_lagged\\rolling_temporal_oof_probabilities.csv",
+      "size_bytes": 1819724,
+      "sha256": "eb7a50a8596fdc66bd3e4efa4dc1b457bba85cd3528e857aba8eb764484b694d"
+    },
+    "training_only_threshold_sweep": {
+      "path": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\moderate_high_recall_temporal_experiment_lagged\\training_only_threshold_sweep.csv",
+      "size_bytes": 1267057,
+      "sha256": "2061b95aa3adedec5a51e4ffbe43036886de41b962b7cfa928505fd28fe4942d"
+    },
+    "v3_summary": {
+      "path": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\moderate_high_recall_temporal_experiment_lagged\\moderate_high_recall_temporal_summary.json",
+      "size_bytes": 929,
+      "sha256": "2b0ffba57db2ac3a82681dd856347ac8ce9597f83b042a2ccbf973723eb46294"
+    }
+  },
+  "outputs": {
+    "argmax_oof_predictions": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\moderate_high_recall_temporal_error_analysis_v3\\oof_argmax_predictions.csv",
+    "confusion_by_model": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\moderate_high_recall_temporal_error_analysis_v3\\confusion_by_model.csv",
+    "confusion_by_model_year": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\moderate_high_recall_temporal_error_analysis_v3\\confusion_by_model_year.csv",
+    "moderate_high_errors_by_model": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\moderate_high_recall_temporal_error_analysis_v3\\moderate_high_errors_by_model.csv",
+    "moderate_high_errors_by_model_year": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\moderate_high_recall_temporal_error_analysis_v3\\moderate_high_errors_by_model_year.csv",
+    "probability_separation": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\moderate_high_recall_temporal_error_analysis_v3\\probability_separation_by_truth_class.csv",
+    "high_distribution": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\moderate_high_recall_temporal_error_analysis_v3\\high_label_distribution_by_district_year.csv",
+    "baseline_sensitivity": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\moderate_high_recall_temporal_error_analysis_v3\\spi_baseline_sensitivity_training.csv",
+    "baseline_transitions": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\moderate_high_recall_temporal_error_analysis_v3\\spi_baseline_class_transitions_training.csv",
+    "boundary_sensitivity": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\moderate_high_recall_temporal_error_analysis_v3\\spi_class_boundary_proximity_training.csv"
+  }
+}

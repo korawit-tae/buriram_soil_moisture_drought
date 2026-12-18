@@ -1,0 +1,219 @@
+{
+  "evaluation": "Five-fold spatial-block GroupKFold using 2015-2023 only. District polygons were clustered by projected centroids into contiguous blocks; the source training data are district-month aggregates and contain no SMAP cell IDs, so this is not cell-level validation.",
+  "spatial_feature_definition": "Projected EPSG:32648 district centroid easting/northing divided by 100,000, added only to the anomaly ExtraTrees configuration.",
+  "training_years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "block_seed": 42,
+  "block_count": 5,
+  "model_configuration": {
+    "name": "extra_trees_leaf2",
+    "family": "extra_trees",
+    "n_estimators": 300,
+    "min_samples_leaf": 2,
+    "max_features": 0.8
+  },
+  "folds": [
+    {
+      "outer_fold": 1,
+      "heldout_block": "block_2",
+      "heldout_districts": [
+        "Ban Dan",
+        "Huai Rat",
+        "Khaen Dong",
+        "Khu Mueang",
+        "Krasang",
+        "Lam Plai Mat",
+        "Mueang Buri Ram",
+        "Satuek"
+      ],
+      "training_district_count": 15,
+      "heldout_district_count": 8,
+      "training_sample_count": 1575,
+      "heldout_sample_count": 840
+    },
+    {
+      "outer_fold": 2,
+      "heldout_block": "block_3",
+      "heldout_districts": [
+        "Chamni",
+        "Nang Rong",
+        "Non Suwan",
+        "Nong Hong",
+        "Nong Ki"
+      ],
+      "training_district_count": 18,
+      "heldout_district_count": 5,
+      "training_sample_count": 1890,
+      "heldout_sample_count": 525
+    },
+    {
+      "outer_fold": 3,
+      "heldout_block": "block_4",
+      "heldout_districts": [
+        "Ban Kruat",
+        "Chaloem Phra Kiat",
+        "Phlapphla Chai",
+        "Prakhon Chai"
+      ],
+      "training_district_count": 19,
+      "heldout_district_count": 4,
+      "training_sample_count": 1995,
+      "heldout_sample_count": 420
+    },
+    {
+      "outer_fold": 4,
+      "heldout_block": "block_5",
+      "heldout_districts": [
+        "Lahan Sai",
+        "Non Din Daeng",
+        "Pakham"
+      ],
+      "training_district_count": 20,
+      "heldout_district_count": 3,
+      "training_sample_count": 2100,
+      "heldout_sample_count": 315
+    },
+    {
+      "outer_fold": 5,
+      "heldout_block": "block_1",
+      "heldout_districts": [
+        "Ban Mai Chaiyaphot",
+        "Na Pho",
+        "Phutthaisong"
+      ],
+      "training_district_count": 20,
+      "heldout_district_count": 3,
+      "training_sample_count": 2100,
+      "heldout_sample_count": 315
+    }
+  ],
+  "pooled_rice_area_weighted_metrics": [
+    {
+      "split": "pooled",
+      "model": "DirectExtraTrees",
+      "weighting": "rice_area_weighted",
+      "sample_count": 2415,
+      "ME_pred_minus_SMAP": -0.008871345538475867,
+      "MAE": 0.035877272682986766,
+      "RMSE": 0.045269112298027804,
+      "R2": 0.7926591605466117,
+      "anomaly_correlation": 0.7832184979509119
+    },
+    {
+      "split": "pooled",
+      "model": "AnomalyExtraTrees",
+      "weighting": "rice_area_weighted",
+      "sample_count": 2415,
+      "ME_pred_minus_SMAP": -0.008024149815333595,
+      "MAE": 0.03748427878711029,
+      "RMSE": 0.04660817533109515,
+      "R2": 0.7802114327608091,
+      "anomaly_correlation": 0.7601995487301025
+    },
+    {
+      "split": "pooled",
+      "model": "AnomalyExtraTrees+Centroid",
+      "weighting": "rice_area_weighted",
+      "sample_count": 2415,
+      "ME_pred_minus_SMAP": -0.005827791216919735,
+      "MAE": 0.02741260968825072,
+      "RMSE": 0.03537321220785679,
+      "R2": 0.873401110879342,
+      "anomaly_correlation": 0.871828452875582
+    }
+  ],
+  "permutation_importance": {
+    "method": "Feature-family permutation on held-out spatial blocks, stratified by calendar month. Each family's columns share the same row permutation. Positive delta RMSE indicates predictive signal; correlated inputs can share or mask importance.",
+    "repeats_per_fold": 10,
+    "ranking": [
+      {
+        "feature_group": "Rainfall windows",
+        "mean_delta_anomaly_rmse": 0.02065843447113497,
+        "std_delta_anomaly_rmse": 0.0031835099042862754,
+        "mean_delta_anomaly_correlation": 0.41742027916237556,
+        "mean_permuted_anomaly_rmse": 0.0533299738649111,
+        "folds": 5,
+        "permutation_runs": 50
+      },
+      {
+        "feature_group": "Temperature",
+        "mean_delta_anomaly_rmse": 0.004951116369009577,
+        "std_delta_anomaly_rmse": 0.0013011741980756533,
+        "mean_delta_anomaly_correlation": 0.06345494930656742,
+        "mean_permuted_anomaly_rmse": 0.0376226557627857,
+        "folds": 5,
+        "permutation_runs": 50
+      },
+      {
+        "feature_group": "Sentinel-1",
+        "mean_delta_anomaly_rmse": 0.003914199449016315,
+        "std_delta_anomaly_rmse": 0.0017481358170963457,
+        "mean_delta_anomaly_correlation": 0.04802095209226485,
+        "mean_permuted_anomaly_rmse": 0.03658573884279244,
+        "folds": 5,
+        "permutation_runs": 50
+      },
+      {
+        "feature_group": "Spatial coordinates",
+        "mean_delta_anomaly_rmse": 0.0026309247525269476,
+        "std_delta_anomaly_rmse": 0.0027474418594834677,
+        "mean_delta_anomaly_correlation": 0.04143643780426128,
+        "mean_permuted_anomaly_rmse": 0.03530246414630307,
+        "folds": 5,
+        "permutation_runs": 50
+      },
+      {
+        "feature_group": "Evaporation",
+        "mean_delta_anomaly_rmse": 0.0016246544560825208,
+        "std_delta_anomaly_rmse": 0.00045544594150141526,
+        "mean_delta_anomaly_correlation": 0.015601612778172529,
+        "mean_permuted_anomaly_rmse": 0.034296193849858644,
+        "folds": 5,
+        "permutation_runs": 50
+      },
+      {
+        "feature_group": "Other vegetation indices",
+        "mean_delta_anomaly_rmse": 0.00011733427880755431,
+        "std_delta_anomaly_rmse": 6.102601494110036e-05,
+        "mean_delta_anomaly_correlation": 0.0008255824494017405,
+        "mean_permuted_anomaly_rmse": 0.03278887367258368,
+        "folds": 5,
+        "permutation_runs": 50
+      },
+      {
+        "feature_group": "NDMI",
+        "mean_delta_anomaly_rmse": 7.258035979848892e-05,
+        "std_delta_anomaly_rmse": 5.298112116410027e-05,
+        "mean_delta_anomaly_correlation": 0.0006298451896181189,
+        "mean_permuted_anomaly_rmse": 0.032744119753574615,
+        "folds": 5,
+        "permutation_runs": 50
+      },
+      {
+        "feature_group": "NDVI",
+        "mean_delta_anomaly_rmse": 5.0332216404045534e-05,
+        "std_delta_anomaly_rmse": 5.161977080135609e-05,
+        "mean_delta_anomaly_correlation": 0.0002390459382011656,
+        "mean_permuted_anomaly_rmse": 0.03272187161018017,
+        "folds": 5,
+        "permutation_runs": 50
+      }
+    ]
+  },
+  "outputs": {
+    "district_blocks": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\spatial_feature_experiments\\contiguous_district_blocks.csv",
+    "metrics": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\spatial_feature_experiments\\spatial_block_metrics.csv",
+    "predictions": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\spatial_feature_experiments\\spatial_block_oof_predictions.csv",
+    "permutation_runs": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\spatial_feature_experiments\\spatial_block_permutation_importance.csv",
+    "permutation_summary": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\spatial_feature_experiments\\spatial_block_permutation_summary.csv"
+  }
+}

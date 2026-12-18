@@ -17,7 +17,12 @@ sys.path.insert(0, str(PROJECT_DIR))
 
 import config  # noqa: E402
 from app.config import MODEL_PATH  # noqa: E402
-from run_spi3_drought_classification import BASE_FEATURES, OUTPUT_DIR, PREDICTOR_PATH, load_model_samples  # noqa: E402
+from research.drought.spi3_classification import (  # noqa: E402
+    BASE_FEATURES,
+    OUTPUT_DIR,
+    PREDICTOR_PATH,
+    load_model_samples,
+)
 
 LABEL_PATH = OUTPUT_DIR / "spi3_district_month_labels.csv"
 RISK_CLASSES = {

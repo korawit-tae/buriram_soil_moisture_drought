@@ -79,6 +79,27 @@ def test_model_performance_endpoint_exposes_validated_metrics():
     assert len(risk_metrics["confusion_matrix"]) == 3
     assert risk_metrics["sample_count"] == sum(sum(row) for row in risk_metrics["confusion_matrix"])
     assert body["soil_moisture_model"]["metrics_by_year"]
+    assert body["soil_moisture_model"]["serving_model"]
+    assert len(body["soil_moisture_model"]["anomaly_by_year"]) == 3
+    assert len(body["soil_moisture_model"]["anomaly_spatial_metrics"]) == 3
+    assert body["soil_moisture_model"]["worst_temporal_districts"][0]["district_name"] == "Non Din Daeng"
+    assert body["soil_moisture_model"]["temporal_residual_findings"]["absolute_error_over_0_05_count"] == 54
+    soil_experiments = body["soil_moisture_model"]
+    assert len(soil_experiments["spatial_feature_metrics"]) == 3
+    assert len(soil_experiments["spatial_permutation_importance"]) == 8
+    assert len(soil_experiments["bias_correction_metrics"]) == 6
+    assert len(soil_experiments["training_residual_by_month"]) == 12
+    assert len(soil_experiments["training_residual_by_moisture"]) == 3
+    assert len(soil_experiments["training_residual_by_district"]) == 5
+    risk_holdout = body["risk_model"]["temporal_holdout"]
+    assert len(risk_holdout["metrics_by_year"]) == 3
+    assert len(risk_holdout["class_recall_by_year"]) == 9
+    high_class_2026 = next(
+        row for row in risk_holdout["class_recall_by_year"]
+        if row["year"] == "2026" and row["class_id"] == 2
+    )
+    assert high_class_2026["recall"] == 0.0
+    assert high_class_2026["n"] == 12
 
 
 def test_local_frontend_origins_are_allowed():

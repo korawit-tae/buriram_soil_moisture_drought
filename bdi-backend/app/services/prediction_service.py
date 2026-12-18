@@ -18,7 +18,7 @@ LIMITATIONS = [
     "This experimental model predicts CHIRPS-derived SPI-3 categories, not independently verified agricultural damage.",
     "Rainfall and SPI-3 are returned as historical reference data and are excluded from model inputs to prevent target leakage.",
     "Same-month satellite/climate summaries are used; this is a retrospective reconstruction, not an advance forecast.",
-    "Class 2 combines severe and extreme drought because the training period contains no extreme-class samples; separate extreme risk is unsupported.",
+    "Class 2 combines severe and extreme drought; the API does not provide separate severe/extreme scores.",
     "Probabilities are model scores and have not been calibrated; grouped spatial cross-validation metrics are included in model metadata.",
 ]
 

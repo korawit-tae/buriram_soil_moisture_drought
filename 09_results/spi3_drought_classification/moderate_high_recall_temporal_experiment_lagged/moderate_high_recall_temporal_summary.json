@@ -1,0 +1,20 @@
+{
+  "status": "precision_floors_not_met_on_training_oof",
+  "selection_policy": "Moderate precision >= 0.40; High precision >= 0.25.",
+  "forward_validation_years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "temporal_holdout_evaluated": false,
+  "training_only_outputs": {
+    "rolling_oof_probabilities": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\moderate_high_recall_temporal_experiment_lagged\\rolling_temporal_oof_probabilities.csv",
+    "threshold_sweep": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\moderate_high_recall_temporal_experiment_lagged\\training_only_threshold_sweep.csv"
+  },
+  "next_step": "Do not relax thresholds using temporal holdout labels. Review the training-only threshold sweep and set revised precision floors first."
+}

@@ -1,0 +1,76 @@
+{
+  "fold": 5,
+  "heldout_block": "block_1",
+  "heldout_districts": [
+    "Ban Mai Chaiyaphot",
+    "Na Pho",
+    "Phutthaisong"
+  ],
+  "spatial_coordinate_support": {
+    "training_northing_range_100km": [
+      15.736789952317224,
+      16.936357073871143
+    ],
+    "heldout_northing_range_100km": [
+      17.184623021803215,
+      17.364419952436272
+    ],
+    "all_heldout_districts_north_of_training_max": true,
+    "northing_extrapolation_km": {
+      "Ban Mai Chaiyaphot": 29.27,
+      "Na Pho": 42.81,
+      "Phutthaisong": 24.83
+    }
+  },
+  "fold5_area_weighted_rmse_by_model": {
+    "Direct ExtraTrees": 0.036624,
+    "Anomaly ExtraTrees": 0.035955,
+    "Anomaly + Bias Correction": 0.038028,
+    "Anomaly + Coordinates": 0.045822,
+    "Anomaly + Coordinates + Bias Correction": 0.06233
+  },
+  "fold5_area_weighted_me_by_model": {
+    "Direct ExtraTrees": 0.003232,
+    "Anomaly ExtraTrees": -0.002116,
+    "Anomaly + Bias Correction": 0.012563,
+    "Anomaly + Coordinates": 0.034442,
+    "Anomaly + Coordinates + Bias Correction": 0.054513
+  },
+  "coordinates_vs_anomaly_district_metrics": {
+    "Ban Mai Chaiyaphot": {
+      "anomaly_rmse": 0.034136,
+      "coordinates_rmse": 0.054081,
+      "anomaly_mean_error": 0.011607,
+      "coordinates_mean_error": 0.046567
+    },
+    "Na Pho": {
+      "anomaly_rmse": 0.034351,
+      "coordinates_rmse": 0.058347,
+      "anomaly_mean_error": 0.015954,
+      "coordinates_mean_error": 0.053526
+    },
+    "Phutthaisong": {
+      "anomaly_rmse": 0.038152,
+      "coordinates_rmse": 0.024171,
+      "anomaly_mean_error": -0.024406,
+      "coordinates_mean_error": 0.012246
+    }
+  },
+  "coordinates_pfi_fold5": {
+    "mean_delta_anomaly_rmse": 0.0003778998058204773,
+    "std_delta_anomaly_rmse": 0.00010797099297479482,
+    "mean_delta_anomaly_correlation": 0.009695354984122384,
+    "permutation_repeats": 10
+  },
+  "interpretation": [
+    "All three held-out districts lie 24.8-42.8 km north of the maximum northing represented in fold-5 training districts; this is spatial extrapolation beyond training coordinate support.",
+    "The coordinate model overpredicts Ban Mai Chaiyaphot and Na Pho in every year/month aggregate; Phutthaisong is improved, so the fold result is heterogeneous rather than a uniform coordinate penalty.",
+    "Fold-5 coordinates-only grouped permutation importance is small relative to the pooled value, while adding coordinates still changes the fitted ExtraTrees feature subsampling and partition structure. This suggests instability/support shift, not evidence that coordinates consistently provide a useful transferable signal.",
+    "The fold-5 bias correction also worsens coordinates RMSE because its inner-block training bias does not transfer to the held-out northern block; correction values were estimated without the outer block."
+  ],
+  "limitations": [
+    "Only three districts are held out in this fold.",
+    "The results are district-month aggregates, not cell-level spatial validation.",
+    "These diagnostics explain the observed fold but do not establish causal feature effects."
+  ]
+}

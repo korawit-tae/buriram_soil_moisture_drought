@@ -1,0 +1,59 @@
+{
+  "experiment": "Soil Moisture Estimation Experiment V2",
+  "source_table": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\06_processed\\district_month_rice_weighted.csv",
+  "source_table_sha256": "b2de497822297f5b920b740ea20cbde0f2f3566096e30b51098222280c90d607",
+  "boundary_file": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\01_boundaries\\buriram_district_boundaries.geojson",
+  "boundary_file_sha256": "82f1e132fc5006f23678db3e4a2bd7ee51eaa3280c70b981582a638d58df2e91",
+  "training_years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "temporal_test_years": [
+    2024,
+    2025,
+    2026
+  ],
+  "training_sample_count": 2415,
+  "temporal_test_sample_count": 782,
+  "training_row_id_sha256": "e8e758110863668c88ca791e6a28e4b9217a5df56c626d144ac3c6a60eef14a0",
+  "temporal_test_row_id_sha256": "60f20bd0d869b0d4291629cab7ad9bbb325b58cd25ebe886a7fc7a89c3193280",
+  "spatial_validation": "Five-fold GroupKFold over the precomputed contiguous district blocks, using only 2015-2023. Spatial-block assignments are exported separately.",
+  "spatial_block_seed": 42,
+  "spatial_block_count": 5,
+  "spatial_training_climatology": "Training-fold month-only climatology, matching the prior spatial-block experiment and allowing prediction for districts absent from a fold's training data.",
+  "temporal_test_climatology": "District-by-month climatology estimated from 2015-2023 only, matching the existing anomaly-regression temporal holdout protocol.",
+  "model_configuration": {
+    "name": "extra_trees_leaf2",
+    "family": "extra_trees",
+    "n_estimators": 300,
+    "min_samples_leaf": 2,
+    "max_features": 0.8
+  },
+  "models": [
+    "Direct ExtraTrees",
+    "Anomaly ExtraTrees",
+    "Anomaly + Bias Correction",
+    "Anomaly + Coordinates",
+    "Anomaly + Coordinates + Bias Correction"
+  ],
+  "bias_correction": "Pre-registered global correction: weighted mean prediction-minus-SMAP residual from training-only OOF predictions, subtracted from predictions. For spatial evaluation, calibration uses inner OOF over the remaining contiguous blocks within each outer fold. For temporal evaluation, calibration uses year-held-out OOF over 2015-2023. No 2024-2026 targets are used to fit or choose the correction.",
+  "metrics": "RMSE, MAE, anomaly correlation relative to the split-specific training-only climatology, and mean error (prediction minus SMAP). Each metric is exported with both district-month-equal and rice-area-weighted aggregation.",
+  "primary_weighting": "rice_area_weighted",
+  "data_limitation": "Source soil-moisture samples are district-month aggregates without SMAP cell IDs; the spatial validation is contiguous-district block transfer, not cell-level spatial validation.",
+  "outputs": {
+    "comparison_csv": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\experiment_v2\\experiment_v2_comparison.csv",
+    "spatial_fold_metrics_csv": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\experiment_v2\\experiment_v2_spatial_fold_metrics.csv",
+    "predictions_csv": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\experiment_v2\\experiment_v2_predictions.csv",
+    "locked_split_csv": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\experiment_v2\\locked_train_test_spatial_folds.csv",
+    "locked_spatial_blocks_csv": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\experiment_v2\\locked_spatial_blocks.csv",
+    "train_only_bias_calibration_csv": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\experiment_v2\\experiment_v2_train_only_bias_calibration.csv",
+    "bias_calibration_oof_predictions_csv": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\experiment_v2\\experiment_v2_bias_calibration_oof_predictions.csv"
+  }
+}

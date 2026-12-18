@@ -11,11 +11,8 @@ WORKDIR /app
 COPY bdi-backend/requirements.txt /app/bdi-backend/requirements.txt
 RUN pip install --upgrade pip && pip install -r /app/bdi-backend/requirements.txt
 
-COPY config.py \
-     run_spi3_drought_classification.py \
-     train_soil_moisture_regression.py \
-     benchmark_soil_moisture_models_spatial.py \
-     /app/
+COPY config.py /app/config.py
+COPY research /app/research
 
 COPY 01_boundaries/buriram_district_boundaries.geojson /app/01_boundaries/buriram_district_boundaries.geojson
 COPY 06_processed/district_month_rice_weighted.csv /app/06_processed/district_month_rice_weighted.csv
@@ -30,7 +27,7 @@ WORKDIR /app/bdi-backend
 RUN if [ ! -f data/bdi.sqlite3 ]; then python -m scripts.import_data; fi && \
     if [ ! -f app/models/drought_classifier.joblib ]; then python -m scripts.train_risk_model; fi && \
     if [ ! -f /app/09_results/soil_moisture_regression/nested_model_benchmark/soil_moisture_nested_selected_model_2015_2023.joblib ]; then \
-        PYTHONPATH=/app python /app/benchmark_soil_moisture_models_spatial.py --final-only --candidate extra_trees_leaf2; \
+        PYTHONPATH=/app python -m research.soil_moisture.benchmark_soil_moisture_models_spatial --final-only --candidate extra_trees_leaf2; \
     fi && \
     chmod -R a+rwX /app/bdi-backend/data
 

@@ -9,4 +9,4 @@ pip install -r bdi-backend/requirements.txt
   python -m scripts.train_risk_model
 )
 
-python benchmark_soil_moisture_models_spatial.py --final-only --candidate extra_trees_leaf2
+python -m research.soil_moisture.benchmark_soil_moisture_models_spatial --final-only --candidate extra_trees_leaf2

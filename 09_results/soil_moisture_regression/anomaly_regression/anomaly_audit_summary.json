@@ -1,0 +1,487 @@
+{
+  "spatial_validation": "Five-fold GroupKFold by district on 2015-2023 only. Each held-out district is excluded from model fitting and climatology fitting. Since held-out district climatology is unavailable, the spatial test uses a training-fold global calendar-month climatology as the baseline and for anomaly conversion. A four-fold district GroupKFold inside each outer training partition selects candidate configurations separately for direct and anomaly regression.",
+  "spatial_selection_scores": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\anomaly_spatial_inner_selection.csv",
+  "spatial_folds": [
+    {
+      "fold": 1,
+      "training_districts": [
+        "78962969B20413411154684",
+        "78962969B2279704281351",
+        "78962969B33368538988624",
+        "78962969B34946496747939",
+        "78962969B38996553014175",
+        "78962969B40296665264995",
+        "78962969B45886211066420",
+        "78962969B46029670313066",
+        "78962969B50384711100883",
+        "78962969B51110363980363",
+        "78962969B59814899315802",
+        "78962969B72247490671236",
+        "78962969B72418392549656",
+        "78962969B7360435516944",
+        "78962969B83318821115464",
+        "78962969B90341089131136",
+        "78962969B95819884850859",
+        "78962969B95913891709338"
+      ],
+      "heldout_districts": [
+        "78962969B25022287440202",
+        "78962969B41390045790021",
+        "78962969B52670203653904",
+        "78962969B74701516685822",
+        "78962969B963450613013"
+      ],
+      "training_samples": 1890,
+      "heldout_samples": 525,
+      "selected_direct_model": "extra_trees_leaf2",
+      "direct_inner_rmse": 0.03320140446605968,
+      "selected_anomaly_model": "extra_trees_leaf2",
+      "anomaly_inner_rmse": 0.03605886663097821
+    },
+    {
+      "fold": 2,
+      "training_districts": [
+        "78962969B20413411154684",
+        "78962969B25022287440202",
+        "78962969B33368538988624",
+        "78962969B34946496747939",
+        "78962969B38996553014175",
+        "78962969B41390045790021",
+        "78962969B45886211066420",
+        "78962969B46029670313066",
+        "78962969B50384711100883",
+        "78962969B52670203653904",
+        "78962969B59814899315802",
+        "78962969B72247490671236",
+        "78962969B72418392549656",
+        "78962969B74701516685822",
+        "78962969B83318821115464",
+        "78962969B90341089131136",
+        "78962969B95819884850859",
+        "78962969B963450613013"
+      ],
+      "heldout_districts": [
+        "78962969B2279704281351",
+        "78962969B40296665264995",
+        "78962969B51110363980363",
+        "78962969B7360435516944",
+        "78962969B95913891709338"
+      ],
+      "training_samples": 1890,
+      "heldout_samples": 525,
+      "selected_direct_model": "extra_trees_leaf2",
+      "direct_inner_rmse": 0.03690086544897537,
+      "selected_anomaly_model": "extra_trees_leaf2",
+      "anomaly_inner_rmse": 0.03903717960196296
+    },
+    {
+      "fold": 3,
+      "training_districts": [
+        "78962969B2279704281351",
+        "78962969B25022287440202",
+        "78962969B33368538988624",
+        "78962969B34946496747939",
+        "78962969B40296665264995",
+        "78962969B41390045790021",
+        "78962969B45886211066420",
+        "78962969B46029670313066",
+        "78962969B51110363980363",
+        "78962969B52670203653904",
+        "78962969B59814899315802",
+        "78962969B72247490671236",
+        "78962969B7360435516944",
+        "78962969B74701516685822",
+        "78962969B83318821115464",
+        "78962969B90341089131136",
+        "78962969B95913891709338",
+        "78962969B963450613013"
+      ],
+      "heldout_districts": [
+        "78962969B20413411154684",
+        "78962969B38996553014175",
+        "78962969B50384711100883",
+        "78962969B72418392549656",
+        "78962969B95819884850859"
+      ],
+      "training_samples": 1890,
+      "heldout_samples": 525,
+      "selected_direct_model": "extra_trees_leaf2",
+      "direct_inner_rmse": 0.03465505511615524,
+      "selected_anomaly_model": "extra_trees_leaf2",
+      "anomaly_inner_rmse": 0.03781282141981188
+    },
+    {
+      "fold": 4,
+      "training_districts": [
+        "78962969B20413411154684",
+        "78962969B2279704281351",
+        "78962969B25022287440202",
+        "78962969B33368538988624",
+        "78962969B38996553014175",
+        "78962969B40296665264995",
+        "78962969B41390045790021",
+        "78962969B45886211066420",
+        "78962969B50384711100883",
+        "78962969B51110363980363",
+        "78962969B52670203653904",
+        "78962969B59814899315802",
+        "78962969B72418392549656",
+        "78962969B7360435516944",
+        "78962969B74701516685822",
+        "78962969B83318821115464",
+        "78962969B95819884850859",
+        "78962969B95913891709338",
+        "78962969B963450613013"
+      ],
+      "heldout_districts": [
+        "78962969B34946496747939",
+        "78962969B46029670313066",
+        "78962969B72247490671236",
+        "78962969B90341089131136"
+      ],
+      "training_samples": 1995,
+      "heldout_samples": 420,
+      "selected_direct_model": "extra_trees_leaf2",
+      "direct_inner_rmse": 0.03281445153119923,
+      "selected_anomaly_model": "extra_trees_leaf2",
+      "anomaly_inner_rmse": 0.03514077762834436
+    },
+    {
+      "fold": 5,
+      "training_districts": [
+        "78962969B20413411154684",
+        "78962969B2279704281351",
+        "78962969B25022287440202",
+        "78962969B34946496747939",
+        "78962969B38996553014175",
+        "78962969B40296665264995",
+        "78962969B41390045790021",
+        "78962969B46029670313066",
+        "78962969B50384711100883",
+        "78962969B51110363980363",
+        "78962969B52670203653904",
+        "78962969B72247490671236",
+        "78962969B72418392549656",
+        "78962969B7360435516944",
+        "78962969B74701516685822",
+        "78962969B90341089131136",
+        "78962969B95819884850859",
+        "78962969B95913891709338",
+        "78962969B963450613013"
+      ],
+      "heldout_districts": [
+        "78962969B33368538988624",
+        "78962969B45886211066420",
+        "78962969B59814899315802",
+        "78962969B83318821115464"
+      ],
+      "training_samples": 1995,
+      "heldout_samples": 420,
+      "selected_direct_model": "extra_trees_leaf2",
+      "direct_inner_rmse": 0.031049861025796138,
+      "selected_anomaly_model": "extra_trees_leaf2",
+      "anomaly_inner_rmse": 0.03309182129451609
+    }
+  ],
+  "spatial_pooled_rice_area_weighted_metrics": [
+    {
+      "split": "pooled",
+      "model": "NestedDirectSelected",
+      "weighting": "rice_area_weighted",
+      "sample_count": 2415,
+      "ME_pred_minus_SMAP": 0.001086785927061496,
+      "MAE": 0.02408648069479091,
+      "RMSE": 0.031694921178618905,
+      "R2": 0.8983610316976769,
+      "climatology_RMSE": 0.06405455505736841,
+      "anomaly_RMSE": 0.031694921178618905,
+      "anomaly_correlation": 0.8712844198411384
+    },
+    {
+      "split": "pooled",
+      "model": "NestedAnomalySelected",
+      "weighting": "rice_area_weighted",
+      "sample_count": 2415,
+      "ME_pred_minus_SMAP": 0.0016095962339121295,
+      "MAE": 0.026506622303949984,
+      "RMSE": 0.034458253977443176,
+      "R2": 0.8798655868380358,
+      "climatology_RMSE": 0.06405455505736841,
+      "anomaly_RMSE": 0.034458253977443176,
+      "anomaly_correlation": 0.8428546782847033
+    },
+    {
+      "split": "pooled",
+      "model": "GlobalMonthClimatology",
+      "weighting": "rice_area_weighted",
+      "sample_count": 2415,
+      "ME_pred_minus_SMAP": -0.003825098309232406,
+      "MAE": 0.050850986474125934,
+      "RMSE": 0.06405455505736841,
+      "R2": 0.5848730453704027,
+      "climatology_RMSE": 0.06405455505736841,
+      "anomaly_RMSE": 0.06405455505736841,
+      "anomaly_correlation": null
+    }
+  ],
+  "temporal_test_set_comparison": [
+    {
+      "year": "2024-2026_pooled",
+      "model": "DistrictMonthClimatology",
+      "weighting": "rice_area_weighted",
+      "sample_count": 782,
+      "climatology_RMSE": 0.04166604866770207,
+      "ME_pred_minus_SMAP": 0.024444630333698786,
+      "MAE": 0.03513695602643976,
+      "RMSE": 0.04166604866770207,
+      "R2": 0.7994096144905792,
+      "anomaly_RMSE": 0.04166604866770207,
+      "anomaly_correlation": null
+    },
+    {
+      "year": "2024-2026_pooled",
+      "model": "DirectExtraTrees",
+      "weighting": "rice_area_weighted",
+      "sample_count": 782,
+      "climatology_RMSE": 0.04166604866770207,
+      "ME_pred_minus_SMAP": 0.01376589553747478,
+      "MAE": 0.039241011714595014,
+      "RMSE": 0.04908832302011241,
+      "R2": 0.7215790756555791,
+      "anomaly_RMSE": 0.04908832302011241,
+      "anomaly_correlation": 0.3700454983235981
+    },
+    {
+      "year": "2024-2026_pooled",
+      "model": "DirectHistGradientBoosting",
+      "weighting": "rice_area_weighted",
+      "sample_count": 782,
+      "climatology_RMSE": 0.04166604866770207,
+      "ME_pred_minus_SMAP": 0.01708492810611015,
+      "MAE": 0.03819743502213537,
+      "RMSE": 0.04789899820311049,
+      "R2": 0.7349069510865753,
+      "anomaly_RMSE": 0.04789899820311049,
+      "anomaly_correlation": 0.425433112777275
+    },
+    {
+      "year": "2024-2026_pooled",
+      "model": "AnomalyExtraTrees",
+      "weighting": "rice_area_weighted",
+      "sample_count": 782,
+      "climatology_RMSE": 0.04166604866770207,
+      "ME_pred_minus_SMAP": 0.012868246236273246,
+      "MAE": 0.019321695782532854,
+      "RMSE": 0.024722079993841965,
+      "R2": 0.9293819869007134,
+      "anomaly_RMSE": 0.024722079993841965,
+      "anomaly_correlation": 0.8098025020835979
+    },
+    {
+      "year": "2024-2026_pooled",
+      "model": "AnomalyHistGradientBoosting",
+      "weighting": "rice_area_weighted",
+      "sample_count": 782,
+      "climatology_RMSE": 0.04166604866770207,
+      "ME_pred_minus_SMAP": 0.011916637552543264,
+      "MAE": 0.01956010710902173,
+      "RMSE": 0.02555139062281932,
+      "R2": 0.9245647103535916,
+      "anomaly_RMSE": 0.02555139062281932,
+      "anomaly_correlation": 0.8029860515137809
+    }
+  ],
+  "leakage_checks": {
+    "training_and_temporal_test_years_disjoint": true,
+    "temporal_test_rows_by_model": {
+      "DirectExtraTrees": 782,
+      "DirectHistGradientBoosting": 782,
+      "AnomalyExtraTrees": 782,
+      "AnomalyHistGradientBoosting": 782
+    },
+    "temporal_models_share_identical_eligible_rows": true,
+    "previous_serving_artifact_matches_direct_extratrees_max_abs_difference": 1.6653345369377348e-16,
+    "spatial_folds_have_no_district_overlap": true,
+    "spatial_climatology_uses_training_districts_only": true,
+    "cross_fitted_spatial_train_anomalies_exclude_current_year": true,
+    "smap_target_and_root_zone_smap_are_not_predictors": true
+  },
+  "residual_notes": "Residual is prediction minus SMAP reference; positive values are overestimates. District rankings are based on rice-area-weighted RMSE.",
+  "temporal_residual_findings": {
+    "sample_count": 782,
+    "rice_area_weighted_mean_error": 0.012868246236273246,
+    "absolute_error_over_0_05_count": 54,
+    "absolute_error_over_0_05_fraction": 0.06905370843989769,
+    "largest_overestimate": {
+      "year": 2026,
+      "month": "2026-09",
+      "district_name": "Non Din Daeng",
+      "residual": 0.08311916018366033
+    },
+    "largest_underestimate": {
+      "year": 2024,
+      "month": "2024-08",
+      "district_name": "Na Pho",
+      "residual": -0.05745143030637173
+    },
+    "highest_rmse_months": [
+      {
+        "month_number": 1,
+        "sample_count": 69,
+        "ME_pred_minus_SMAP": 0.029714588195225475,
+        "MAE": 0.03187756348835593,
+        "RMSE": 0.038031935654700665,
+        "p95_absolute_error": 0.06859220017083914,
+        "max_absolute_error": 0.07344589555625806,
+        "rice_area_weight_sum": 10426.091375182097,
+        "district_name": "Ban Dan"
+      },
+      {
+        "month_number": 12,
+        "sample_count": 46,
+        "ME_pred_minus_SMAP": 0.031768448248112806,
+        "MAE": 0.03189978497859769,
+        "RMSE": 0.035621085003157645,
+        "p95_absolute_error": 0.07440700273035156,
+        "max_absolute_error": 0.08056789439010417,
+        "rice_area_weight_sum": 6950.727583454732,
+        "district_name": "Ban Dan"
+      },
+      {
+        "month_number": 9,
+        "sample_count": 69,
+        "ME_pred_minus_SMAP": 0.010761900508743764,
+        "MAE": 0.02691369724975756,
+        "RMSE": 0.032409612892196585,
+        "p95_absolute_error": 0.0652529421942342,
+        "max_absolute_error": 0.08311916018366033,
+        "rice_area_weight_sum": 10426.091375182097,
+        "district_name": "Ban Dan"
+      }
+    ]
+  },
+  "largest_temporal_error_districts": [
+    {
+      "district_code": "78962969B2279704281351",
+      "sample_count": 34,
+      "ME_pred_minus_SMAP": 0.027952731268233038,
+      "MAE": 0.029049870376023107,
+      "RMSE": 0.03756470523395732,
+      "p95_absolute_error": 0.0759385951481042,
+      "max_absolute_error": 0.08311916018366033,
+      "rice_area_weight_sum": 464.72016870109763,
+      "district_name": "Non Din Daeng"
+    },
+    {
+      "district_code": "78962969B50384711100883",
+      "sample_count": 34,
+      "ME_pred_minus_SMAP": 0.026477388870837126,
+      "MAE": 0.027610499196903126,
+      "RMSE": 0.03432014587952151,
+      "p95_absolute_error": 0.07015253310998984,
+      "max_absolute_error": 0.07720005347234174,
+      "rice_area_weight_sum": 3324.083130135017,
+      "district_name": "Lahan Sai"
+    },
+    {
+      "district_code": "78962969B25022287440202",
+      "sample_count": 34,
+      "ME_pred_minus_SMAP": 0.022931341444933067,
+      "MAE": 0.024555943079730403,
+      "RMSE": 0.032322392008610555,
+      "p95_absolute_error": 0.06726241597285616,
+      "max_absolute_error": 0.0760748336526364,
+      "rice_area_weight_sum": 1999.2147360495421,
+      "district_name": "Pakham"
+    },
+    {
+      "district_code": "78962969B59814899315802",
+      "sample_count": 34,
+      "ME_pred_minus_SMAP": 0.021448379760002828,
+      "MAE": 0.02213254117157372,
+      "RMSE": 0.030977420976349472,
+      "p95_absolute_error": 0.06954470537292057,
+      "max_absolute_error": 0.07714669510994623,
+      "rice_area_weight_sum": 1358.0743225429617,
+      "district_name": "Non Suwan"
+    },
+    {
+      "district_code": "78962969B52670203653904",
+      "sample_count": 34,
+      "ME_pred_minus_SMAP": 0.021236245256819445,
+      "MAE": 0.02250817085105952,
+      "RMSE": 0.02837829323392339,
+      "p95_absolute_error": 0.05825096026383532,
+      "max_absolute_error": 0.06891778054989031,
+      "rice_area_weight_sum": 8981.371165605271,
+      "district_name": "Nang Rong"
+    }
+  ],
+  "largest_spatial_error_districts": [
+    {
+      "district_code": "78962969B45886211066420",
+      "sample_count": 105,
+      "ME_pred_minus_SMAP": 0.077210459366391,
+      "MAE": 0.077210459366391,
+      "RMSE": 0.08315026932183464,
+      "p95_absolute_error": 0.1344446572181327,
+      "max_absolute_error": 0.18376734557629223,
+      "rice_area_weight_sum": 7765.678708532088,
+      "district_name": "Ban Kruat"
+    },
+    {
+      "district_code": "78962969B72247490671236",
+      "sample_count": 105,
+      "ME_pred_minus_SMAP": -0.06971205211373044,
+      "MAE": 0.07004354104635398,
+      "RMSE": 0.07324599730760165,
+      "p95_absolute_error": 0.10365044577569767,
+      "max_absolute_error": 0.12095457064463028,
+      "rice_area_weight_sum": 11653.419818485161,
+      "district_name": "Huai Rat"
+    },
+    {
+      "district_code": "78962969B59814899315802",
+      "sample_count": 105,
+      "ME_pred_minus_SMAP": 0.05949314681193988,
+      "MAE": 0.05949314681193988,
+      "RMSE": 0.0643775141617932,
+      "p95_absolute_error": 0.09627308157082463,
+      "max_absolute_error": 0.13512754429259646,
+      "rice_area_weight_sum": 4567.386722511571,
+      "district_name": "Non Suwan"
+    },
+    {
+      "district_code": "78962969B25022287440202",
+      "sample_count": 105,
+      "ME_pred_minus_SMAP": 0.04705106271126223,
+      "MAE": 0.04705106271126223,
+      "RMSE": 0.051381615158782805,
+      "p95_absolute_error": 0.08784239394272352,
+      "max_absolute_error": 0.11293985575924165,
+      "rice_area_weight_sum": 7190.556884294073,
+      "district_name": "Pakham"
+    },
+    {
+      "district_code": "78962969B95819884850859",
+      "sample_count": 105,
+      "ME_pred_minus_SMAP": -0.04640328062121561,
+      "MAE": 0.04682537202858597,
+      "RMSE": 0.050290144451651246,
+      "p95_absolute_error": 0.07616819476202605,
+      "max_absolute_error": 0.10730472177957806,
+      "rice_area_weight_sum": 19579.103161687246,
+      "district_name": "Satuek"
+    }
+  ],
+  "outputs": {
+    "spatial_metrics": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\anomaly_spatial_cv_metrics.csv",
+    "spatial_predictions": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\anomaly_spatial_cv_predictions.csv",
+    "spatial_selection_scores": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\anomaly_spatial_inner_selection.csv",
+    "spatial_district_residuals": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\anomaly_spatial_district_residuals.csv",
+    "temporal_district_residuals": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\anomaly_temporal_district_residuals.csv",
+    "temporal_year_district_residuals": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\anomaly_temporal_year_district_residuals.csv",
+    "temporal_month_residuals": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\anomaly_temporal_month_residuals.csv",
+    "temporal_largest_residuals": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\anomaly_temporal_largest_residuals.csv"
+  }
+}

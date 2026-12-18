@@ -104,7 +104,7 @@
       "test_district_count": 5,
       "training_samples": 1890,
       "selected_model": "extra_trees_leaf2",
-      "inner_rice_area_weighted_rmse": 0.03465505511615525
+      "inner_rice_area_weighted_rmse": 0.03465505511615524
     },
     {
       "fold": 4,
@@ -120,7 +120,7 @@
       "test_district_count": 4,
       "training_samples": 1995,
       "selected_model": "extra_trees_leaf2",
-      "inner_rice_area_weighted_rmse": 0.031049861025796138
+      "inner_rice_area_weighted_rmse": 0.03104986102579614
     }
   ],
   "full_training_selected_model": "extra_trees_leaf2",
@@ -146,7 +146,7 @@
       "max_leaf_nodes": NaN,
       "l2_regularization": NaN,
       "inner_rice_area_weighted_rmse": 0.03671178518730701,
-      "inner_rice_area_weighted_mae": 0.028895085828951776,
+      "inner_rice_area_weighted_mae": 0.028895085828951773,
       "inner_equal_month_rmse": 0.04234820860933484,
       "n_estimators": 300.0,
       "min_samples_leaf": 2.0,

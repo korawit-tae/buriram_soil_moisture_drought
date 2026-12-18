@@ -12,12 +12,15 @@ from app.database.repositories import query_district_features
 from app.services.feature_service import prepare_model_features
 
 router = APIRouter(prefix="/soil-moisture", tags=["soil moisture"])
-_NESTED_DIR = PROJECT_DIR / "09_results" / "soil_moisture_regression" / "nested_model_benchmark"
-SOIL_MODEL_PATH = (
+_REGRESSION_DIR = PROJECT_DIR / "09_results" / "soil_moisture_regression"
+_ANOMALY_MODEL_PATH = _REGRESSION_DIR / "anomaly_regression" / "anomalyextratrees_2015_2023.joblib"
+_NESTED_DIR = _REGRESSION_DIR / "nested_model_benchmark"
+_LEGACY_MODEL_PATH = (
     _NESTED_DIR / "soil_moisture_nested_selected_model_2015_2023.joblib"
     if (_NESTED_DIR / "soil_moisture_nested_selected_model_2015_2023.joblib").is_file()
     else _NESTED_DIR / "soil_moisture_nested_selected_model_2021_2023.joblib"
 )
+SOIL_MODEL_PATH = _ANOMALY_MODEL_PATH if _ANOMALY_MODEL_PATH.is_file() else _LEGACY_MODEL_PATH
 
 
 @lru_cache(maxsize=1)
@@ -28,7 +31,37 @@ def _load_soil_model(path: str) -> dict[str, Any]:
     bundle = joblib.load(model_path)
     if not isinstance(bundle, dict) or not {"model", "features", "target"}.issubset(bundle):
         raise ValueError("Soil-moisture model artifact has an invalid feature schema")
+    anomaly_keys = {"anomaly_features", "target_climatology", "feature_climatology"}
+    if anomaly_keys.intersection(bundle) and not anomaly_keys.issubset(bundle):
+        raise ValueError("Soil-moisture anomaly model artifact has an incomplete climatology schema")
     return bundle
+
+
+def _anomaly_climatology_lookups(bundle):
+    target_frame = bundle["target_climatology"].copy()
+    feature_frame = bundle["feature_climatology"].copy()
+    for frame in (target_frame, feature_frame):
+        frame["district_code"] = frame["district_code"].astype(str)
+        frame["month_number"] = frame["month_number"].astype(int)
+    target_lookup = target_frame.set_index(["district_code", "month_number"])[bundle["target"]].to_dict()
+    feature_lookup = feature_frame.set_index(["district_code", "month_number"])[
+        bundle["anomaly_features"]
+    ].to_dict(orient="index")
+    return target_lookup, feature_lookup
+
+
+def _apply_anomaly_climatology(features, row, bundle, target_lookup, feature_lookup):
+    month_number = int(row["month"].split("-")[1])
+    key = (str(row["district_code"]), month_number)
+    if key not in target_lookup or key not in feature_lookup:
+        raise ValueError(
+            f"No training-period soil-moisture climatology exists for district-month {key}"
+        )
+    for feature in bundle["anomaly_features"]:
+        baseline = feature_lookup[key][feature]
+        value = features.at[0, feature]
+        features.at[0, feature] = value - baseline if pd.notna(value) and pd.notna(baseline) else float("nan")
+    return features, target_lookup[key]
 
 
 @router.get("")
@@ -50,17 +83,31 @@ def read_soil_moisture(
         bundle = _load_soil_model(str(SOIL_MODEL_PATH))
         valid_rows = []
         vectors = []
+        target_climatologies = []
         invalid_months = set()
+        is_anomaly_model = "anomaly_features" in bundle
+        if is_anomaly_model:
+            target_lookup, feature_lookup = _anomaly_climatology_lookups(bundle)
         for row in rows:
             try:
-                vectors.append(prepare_model_features(row, bundle["features"]))
-                valid_rows.append(row)
+                features = prepare_model_features(row, bundle["features"])
             except ValueError:
                 invalid_months.add(row["month"])
+                continue
+            if is_anomaly_model:
+                features, target_climatology = _apply_anomaly_climatology(
+                    features, row, bundle, target_lookup, feature_lookup
+                )
+            vectors.append(features)
+            valid_rows.append(row)
+            if is_anomaly_model:
+                target_climatologies.append(target_climatology)
         estimates = []
         if vectors:
             frame = pd.concat(vectors, ignore_index=True)
             estimates = bundle["model"].predict(frame)
+            if is_anomaly_model:
+                estimates = estimates + target_climatologies
     except FileNotFoundError as error:
         raise HTTPException(status_code=503, detail=str(error)) from error
     except ValueError as error:
@@ -86,8 +133,11 @@ def read_soil_moisture(
     return {
         "district_code": district_code,
         "target": bundle["target"],
-        "model": bundle["selected_config"]["name"],
+        "model": bundle.get("model_name", bundle.get("selected_config", {}).get("name", "unknown")),
         "training_years": bundle["training_years"],
-        "warning": bundle["warning"],
+        "warning": bundle.get(
+            "warning",
+            "Same-month anomaly reconstruction of the SMAP reference; not field-measured soil moisture.",
+        ),
         "records": records,
     }

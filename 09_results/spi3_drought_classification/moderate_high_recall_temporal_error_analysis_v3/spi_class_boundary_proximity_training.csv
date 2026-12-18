@@ -1,0 +1,19 @@
+﻿spi_boundary,distance_tolerance,class_id,class_name,training_label_count,rows_within_boundary_tolerance,share_within_boundary_tolerance,all_class_rows_within_tolerance,interpretation
+-1.0,0.05,0,low,2126,17,0.00799623706491063,34,Proximity to the SPI class cut point; not a calibrated probability of label error.
+-1.0,0.05,1,moderate,196,17,0.08673469387755102,34,Proximity to the SPI class cut point; not a calibrated probability of label error.
+-1.0,0.05,2,high,162,0,0.0,34,Proximity to the SPI class cut point; not a calibrated probability of label error.
+-1.0,0.1,0,low,2126,45,0.02116650987770461,84,Proximity to the SPI class cut point; not a calibrated probability of label error.
+-1.0,0.1,1,moderate,196,39,0.1989795918367347,84,Proximity to the SPI class cut point; not a calibrated probability of label error.
+-1.0,0.1,2,high,162,0,0.0,84,Proximity to the SPI class cut point; not a calibrated probability of label error.
+-1.0,0.25,0,low,2126,128,0.060206961429915336,228,Proximity to the SPI class cut point; not a calibrated probability of label error.
+-1.0,0.25,1,moderate,196,100,0.5102040816326531,228,Proximity to the SPI class cut point; not a calibrated probability of label error.
+-1.0,0.25,2,high,162,0,0.0,228,Proximity to the SPI class cut point; not a calibrated probability of label error.
+-1.5,0.05,0,low,2126,0,0.0,43,Proximity to the SPI class cut point; not a calibrated probability of label error.
+-1.5,0.05,1,moderate,196,28,0.14285714285714285,43,Proximity to the SPI class cut point; not a calibrated probability of label error.
+-1.5,0.05,2,high,162,15,0.09259259259259259,43,Proximity to the SPI class cut point; not a calibrated probability of label error.
+-1.5,0.1,0,low,2126,0,0.0,75,Proximity to the SPI class cut point; not a calibrated probability of label error.
+-1.5,0.1,1,moderate,196,45,0.22959183673469388,75,Proximity to the SPI class cut point; not a calibrated probability of label error.
+-1.5,0.1,2,high,162,30,0.18518518518518517,75,Proximity to the SPI class cut point; not a calibrated probability of label error.
+-1.5,0.25,0,low,2126,0,0.0,178,Proximity to the SPI class cut point; not a calibrated probability of label error.
+-1.5,0.25,1,moderate,196,96,0.4897959183673469,178,Proximity to the SPI class cut point; not a calibrated probability of label error.
+-1.5,0.25,2,high,162,82,0.5061728395061729,178,Proximity to the SPI class cut point; not a calibrated probability of label error.

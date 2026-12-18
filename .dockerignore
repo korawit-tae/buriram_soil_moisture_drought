@@ -31,5 +31,5 @@ docs
 *.env
 *.env.*
 !bdi-backend/.env.example
-deploy_hf_space.py
+deployment/deploy_hf_space.py
 render.yaml

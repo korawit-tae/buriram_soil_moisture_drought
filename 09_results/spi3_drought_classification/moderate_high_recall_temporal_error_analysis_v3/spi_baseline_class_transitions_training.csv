@@ -1,0 +1,8 @@
+﻿primary_class,alternate_class,count,share_of_primary_class,primary_class_name,alternate_class_name
+0,0,2095,0.9854186265286924,low,low
+0,1,31,0.01458137347130762,low,moderate
+1,0,15,0.07653061224489796,moderate,low
+1,1,150,0.7653061224489796,moderate,moderate
+1,2,31,0.15816326530612246,moderate,high
+2,1,13,0.08024691358024691,high,moderate
+2,2,149,0.9197530864197531,high,high

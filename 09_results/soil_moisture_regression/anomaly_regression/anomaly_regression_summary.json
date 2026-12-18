@@ -1,0 +1,436 @@
+{
+  "target": "sm_surface_mean_rice_weighted_mean",
+  "target_reference": "SMAP L4 satellite-model product; not in-situ measurements",
+  "input": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\06_processed\\district_month_rice_weighted.csv",
+  "training_years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "evaluation_years": [
+    2024,
+    2025,
+    2026
+  ],
+  "training_samples": 2415,
+  "evaluation_samples_by_year": {
+    "2024": 276,
+    "2025": 276,
+    "2026": 230
+  },
+  "climatology": "Unweighted mean by district_code x calendar month, computed from eligible 2015-2023 training rows only.",
+  "leakage_controls": [
+    "No evaluation-year target or feature values contribute to any climatology.",
+    "Training anomalies use leave-one-year-out climatologies so each training row is excluded from its own target and feature normal.",
+    "The 2024-2026 period is used only for the final reported evaluation; model configuration is fixed from existing benchmark candidates.",
+    "SMAP target and root-zone SMAP are not predictors."
+  ],
+  "feature_anomalies": [
+    "s1_vv_db_rice_weighted_mean",
+    "s1_vh_db_rice_weighted_mean",
+    "s1_vv_vh_linear_ratio_rice_weighted_mean",
+    "ndvi_rice_weighted_mean",
+    "ndmi_rice_weighted_mean",
+    "evi_rice_weighted_mean",
+    "lswi_rice_weighted_mean",
+    "rainfall_30d_mm_rice_weighted_mean",
+    "rainfall_60d_mm_rice_weighted_mean",
+    "rainfall_90d_mm_rice_weighted_mean",
+    "temperature_c_mean_rice_weighted_mean",
+    "temperature_c_max_rice_weighted_mean",
+    "soil_temperature_c_level1_rice_weighted_mean",
+    "potential_evaporation_mm_rice_weighted_mean",
+    "total_evaporation_mm_rice_weighted_mean"
+  ],
+  "model_candidates": [
+    {
+      "model": "DirectExtraTrees",
+      "configuration": {
+        "name": "extra_trees_leaf2",
+        "family": "extra_trees",
+        "n_estimators": 300,
+        "min_samples_leaf": 2,
+        "max_features": 0.8
+      },
+      "target_mode": "direct"
+    },
+    {
+      "model": "DirectHistGradientBoosting",
+      "configuration": {
+        "name": "hist_gradient_boosting_leaf7",
+        "family": "hist_gradient_boosting",
+        "max_iter": 150,
+        "max_leaf_nodes": 7,
+        "l2_regularization": 1.0
+      },
+      "target_mode": "direct"
+    },
+    {
+      "model": "AnomalyExtraTrees",
+      "configuration": {
+        "name": "extra_trees_leaf2",
+        "family": "extra_trees",
+        "n_estimators": 300,
+        "min_samples_leaf": 2,
+        "max_features": 0.8
+      },
+      "target_mode": "anomaly"
+    },
+    {
+      "model": "AnomalyHistGradientBoosting",
+      "configuration": {
+        "name": "hist_gradient_boosting_leaf7",
+        "family": "hist_gradient_boosting",
+        "max_iter": 150,
+        "max_leaf_nodes": 7,
+        "l2_regularization": 1.0
+      },
+      "target_mode": "anomaly"
+    }
+  ],
+  "pooled_rice_area_weighted_metrics": [
+    {
+      "year": "2024-2026_pooled",
+      "model": "DistrictMonthClimatology",
+      "weighting": "rice_area_weighted",
+      "sample_count": 782,
+      "climatology_RMSE": 0.04166604866770207,
+      "ME_pred_minus_SMAP": 0.024444630333698786,
+      "MAE": 0.03513695602643976,
+      "RMSE": 0.04166604866770207,
+      "R2": 0.7994096144905792,
+      "anomaly_RMSE": 0.04166604866770207,
+      "anomaly_correlation": null
+    },
+    {
+      "year": "2024-2026_pooled",
+      "model": "DirectExtraTrees",
+      "weighting": "rice_area_weighted",
+      "sample_count": 782,
+      "climatology_RMSE": 0.04166604866770207,
+      "ME_pred_minus_SMAP": 0.01376589553747478,
+      "MAE": 0.039241011714595014,
+      "RMSE": 0.04908832302011241,
+      "R2": 0.7215790756555791,
+      "anomaly_RMSE": 0.04908832302011241,
+      "anomaly_correlation": 0.3700454983235981
+    },
+    {
+      "year": "2024-2026_pooled",
+      "model": "DirectHistGradientBoosting",
+      "weighting": "rice_area_weighted",
+      "sample_count": 782,
+      "climatology_RMSE": 0.04166604866770207,
+      "ME_pred_minus_SMAP": 0.01708492810611015,
+      "MAE": 0.03819743502213537,
+      "RMSE": 0.04789899820311049,
+      "R2": 0.7349069510865753,
+      "anomaly_RMSE": 0.04789899820311049,
+      "anomaly_correlation": 0.425433112777275
+    },
+    {
+      "year": "2024-2026_pooled",
+      "model": "AnomalyExtraTrees",
+      "weighting": "rice_area_weighted",
+      "sample_count": 782,
+      "climatology_RMSE": 0.04166604866770207,
+      "ME_pred_minus_SMAP": 0.012868246236273246,
+      "MAE": 0.019321695782532854,
+      "RMSE": 0.024722079993841965,
+      "R2": 0.9293819869007134,
+      "anomaly_RMSE": 0.024722079993841965,
+      "anomaly_correlation": 0.8098025020835979
+    },
+    {
+      "year": "2024-2026_pooled",
+      "model": "AnomalyHistGradientBoosting",
+      "weighting": "rice_area_weighted",
+      "sample_count": 782,
+      "climatology_RMSE": 0.04166604866770207,
+      "ME_pred_minus_SMAP": 0.011916637552543264,
+      "MAE": 0.01956010710902173,
+      "RMSE": 0.02555139062281932,
+      "R2": 0.9245647103535916,
+      "anomaly_RMSE": 0.02555139062281932,
+      "anomaly_correlation": 0.8029860515137809
+    }
+  ],
+  "results_by_year": [
+    {
+      "year": 2024,
+      "model": "DistrictMonthClimatology",
+      "weighting": "rice_area_weighted",
+      "sample_count": 276,
+      "climatology_RMSE": 0.047518796874732754,
+      "ME_pred_minus_SMAP": 0.0392055219708036,
+      "MAE": 0.042039450472012845,
+      "RMSE": 0.047518796874732754,
+      "R2": 0.6910710463643716,
+      "anomaly_RMSE": 0.047518796874732754,
+      "anomaly_correlation": null
+    },
+    {
+      "year": 2024,
+      "model": "DirectExtraTrees",
+      "weighting": "rice_area_weighted",
+      "sample_count": 276,
+      "climatology_RMSE": 0.047518796874732754,
+      "ME_pred_minus_SMAP": 0.02288315009961022,
+      "MAE": 0.04188193291031174,
+      "RMSE": 0.0521634152603841,
+      "R2": 0.6277285106190917,
+      "anomaly_RMSE": 0.0521634152603841,
+      "anomaly_correlation": 0.2852041465071883
+    },
+    {
+      "year": 2024,
+      "model": "DirectHistGradientBoosting",
+      "weighting": "rice_area_weighted",
+      "sample_count": 276,
+      "climatology_RMSE": 0.047518796874732754,
+      "ME_pred_minus_SMAP": 0.027367446340035396,
+      "MAE": 0.041347132921370384,
+      "RMSE": 0.05094855470211288,
+      "R2": 0.6448666337040829,
+      "anomaly_RMSE": 0.05094855470211288,
+      "anomaly_correlation": 0.3632038307152205
+    },
+    {
+      "year": 2024,
+      "model": "AnomalyExtraTrees",
+      "weighting": "rice_area_weighted",
+      "sample_count": 276,
+      "climatology_RMSE": 0.047518796874732754,
+      "ME_pred_minus_SMAP": 0.011232112668930528,
+      "MAE": 0.016866814682427695,
+      "RMSE": 0.021816540660296896,
+      "R2": 0.9348822304304585,
+      "anomaly_RMSE": 0.021816540660296896,
+      "anomaly_correlation": 0.7446886180904894
+    },
+    {
+      "year": 2024,
+      "model": "AnomalyHistGradientBoosting",
+      "weighting": "rice_area_weighted",
+      "sample_count": 276,
+      "climatology_RMSE": 0.047518796874732754,
+      "ME_pred_minus_SMAP": 0.01348518187728753,
+      "MAE": 0.019064903273678168,
+      "RMSE": 0.025169535018375707,
+      "R2": 0.9133281381707625,
+      "anomaly_RMSE": 0.025169535018375707,
+      "anomaly_correlation": 0.7042330619782434
+    },
+    {
+      "year": 2025,
+      "model": "DistrictMonthClimatology",
+      "weighting": "rice_area_weighted",
+      "sample_count": 276,
+      "climatology_RMSE": 0.032930821092257825,
+      "ME_pred_minus_SMAP": -0.0013065714397050554,
+      "MAE": 0.02593372987277258,
+      "RMSE": 0.032930821092257825,
+      "R2": 0.8976480353056638,
+      "anomaly_RMSE": 0.032930821092257825,
+      "anomaly_correlation": null
+    },
+    {
+      "year": 2025,
+      "model": "DirectExtraTrees",
+      "weighting": "rice_area_weighted",
+      "sample_count": 276,
+      "climatology_RMSE": 0.032930821092257825,
+      "ME_pred_minus_SMAP": 0.0019678300250316593,
+      "MAE": 0.03614735218642617,
+      "RMSE": 0.04522336160737182,
+      "R2": 0.8069735834729905,
+      "anomaly_RMSE": 0.04522336160737182,
+      "anomaly_correlation": 0.30748800538479465
+    },
+    {
+      "year": 2025,
+      "model": "DirectHistGradientBoosting",
+      "weighting": "rice_area_weighted",
+      "sample_count": 276,
+      "climatology_RMSE": 0.032930821092257825,
+      "ME_pred_minus_SMAP": 0.00561206651633856,
+      "MAE": 0.03525330688544398,
+      "RMSE": 0.04401235641698315,
+      "R2": 0.8171730108884505,
+      "anomaly_RMSE": 0.04401235641698315,
+      "anomaly_correlation": 0.37873981493763414
+    },
+    {
+      "year": 2025,
+      "model": "AnomalyExtraTrees",
+      "weighting": "rice_area_weighted",
+      "sample_count": 276,
+      "climatology_RMSE": 0.032930821092257825,
+      "ME_pred_minus_SMAP": 0.01072850422862135,
+      "MAE": 0.018846276633508217,
+      "RMSE": 0.02375896345545165,
+      "R2": 0.9467222293863075,
+      "anomaly_RMSE": 0.02375896345545165,
+      "anomaly_correlation": 0.7798529779928813
+    },
+    {
+      "year": 2025,
+      "model": "AnomalyHistGradientBoosting",
+      "weighting": "rice_area_weighted",
+      "sample_count": 276,
+      "climatology_RMSE": 0.032930821092257825,
+      "ME_pred_minus_SMAP": 0.009005816551458401,
+      "MAE": 0.017188728576007176,
+      "RMSE": 0.02266222461113509,
+      "R2": 0.9515274191300727,
+      "anomaly_RMSE": 0.02266222461113509,
+      "anomaly_correlation": 0.8145563275957997
+    },
+    {
+      "year": 2026,
+      "model": "DistrictMonthClimatology",
+      "weighting": "rice_area_weighted",
+      "sample_count": 230,
+      "climatology_RMSE": 0.0434929033095147,
+      "ME_pred_minus_SMAP": 0.037633002497257616,
+      "MAE": 0.03789783407615266,
+      "RMSE": 0.0434929033095147,
+      "R2": 0.7183050699259739,
+      "anomaly_RMSE": 0.0434929033095147,
+      "anomaly_correlation": null
+    },
+    {
+      "year": 2026,
+      "model": "DirectExtraTrees",
+      "weighting": "rice_area_weighted",
+      "sample_count": 230,
+      "climatology_RMSE": 0.0434929033095147,
+      "ME_pred_minus_SMAP": 0.016982868677843994,
+      "MAE": 0.03978429771353755,
+      "RMSE": 0.049733756760508153,
+      "R2": 0.6316634942306147,
+      "anomaly_RMSE": 0.049733756760508153,
+      "anomaly_correlation": 0.37549649493630505
+    },
+    {
+      "year": 2026,
+      "model": "DirectHistGradientBoosting",
+      "weighting": "rice_area_weighted",
+      "sample_count": 230,
+      "climatology_RMSE": 0.0434929033095147,
+      "ME_pred_minus_SMAP": 0.018513340133125764,
+      "MAE": 0.03795075130708301,
+      "RMSE": 0.04859276083736839,
+      "R2": 0.6483704369157897,
+      "anomaly_RMSE": 0.04859276083736839,
+      "anomaly_correlation": 0.41324929912728486
+    },
+    {
+      "year": 2026,
+      "model": "AnomalyExtraTrees",
+      "weighting": "rice_area_weighted",
+      "sample_count": 230,
+      "climatology_RMSE": 0.0434929033095147,
+      "ME_pred_minus_SMAP": 0.01739929692626677,
+      "MAE": 0.022838056081488613,
+      "RMSE": 0.02880063305420008,
+      "R2": 0.876477435477877,
+      "anomaly_RMSE": 0.02880063305420008,
+      "anomaly_correlation": 0.7307208062181048
+    },
+    {
+      "year": 2026,
+      "model": "AnomalyHistGradientBoosting",
+      "weighting": "rice_area_weighted",
+      "sample_count": 230,
+      "climatology_RMSE": 0.0434929033095147,
+      "ME_pred_minus_SMAP": 0.013527369564151974,
+      "MAE": 0.023000005951051467,
+      "RMSE": 0.029039142765300827,
+      "R2": 0.8744230832882638,
+      "anomaly_RMSE": 0.029039142765300827,
+      "anomaly_correlation": 0.7285186580468878
+    },
+    {
+      "year": "2024-2026_pooled",
+      "model": "DistrictMonthClimatology",
+      "weighting": "rice_area_weighted",
+      "sample_count": 782,
+      "climatology_RMSE": 0.04166604866770207,
+      "ME_pred_minus_SMAP": 0.024444630333698786,
+      "MAE": 0.03513695602643976,
+      "RMSE": 0.04166604866770207,
+      "R2": 0.7994096144905792,
+      "anomaly_RMSE": 0.04166604866770207,
+      "anomaly_correlation": null
+    },
+    {
+      "year": "2024-2026_pooled",
+      "model": "DirectExtraTrees",
+      "weighting": "rice_area_weighted",
+      "sample_count": 782,
+      "climatology_RMSE": 0.04166604866770207,
+      "ME_pred_minus_SMAP": 0.01376589553747478,
+      "MAE": 0.039241011714595014,
+      "RMSE": 0.04908832302011241,
+      "R2": 0.7215790756555791,
+      "anomaly_RMSE": 0.04908832302011241,
+      "anomaly_correlation": 0.3700454983235981
+    },
+    {
+      "year": "2024-2026_pooled",
+      "model": "DirectHistGradientBoosting",
+      "weighting": "rice_area_weighted",
+      "sample_count": 782,
+      "climatology_RMSE": 0.04166604866770207,
+      "ME_pred_minus_SMAP": 0.01708492810611015,
+      "MAE": 0.03819743502213537,
+      "RMSE": 0.04789899820311049,
+      "R2": 0.7349069510865753,
+      "anomaly_RMSE": 0.04789899820311049,
+      "anomaly_correlation": 0.425433112777275
+    },
+    {
+      "year": "2024-2026_pooled",
+      "model": "AnomalyExtraTrees",
+      "weighting": "rice_area_weighted",
+      "sample_count": 782,
+      "climatology_RMSE": 0.04166604866770207,
+      "ME_pred_minus_SMAP": 0.012868246236273246,
+      "MAE": 0.019321695782532854,
+      "RMSE": 0.024722079993841965,
+      "R2": 0.9293819869007134,
+      "anomaly_RMSE": 0.024722079993841965,
+      "anomaly_correlation": 0.8098025020835979
+    },
+    {
+      "year": "2024-2026_pooled",
+      "model": "AnomalyHistGradientBoosting",
+      "weighting": "rice_area_weighted",
+      "sample_count": 782,
+      "climatology_RMSE": 0.04166604866770207,
+      "ME_pred_minus_SMAP": 0.011916637552543264,
+      "MAE": 0.01956010710902173,
+      "RMSE": 0.02555139062281932,
+      "R2": 0.9245647103535916,
+      "anomaly_RMSE": 0.02555139062281932,
+      "anomaly_correlation": 0.8029860515137809
+    }
+  ],
+  "outputs": {
+    "metrics": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\anomaly_regression_metrics.csv",
+    "predictions": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\anomaly_regression_predictions.csv",
+    "training_climatology": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\district_month_training_climatology.csv",
+    "models": {
+      "AnomalyExtraTrees": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\anomalyextratrees_2015_2023.joblib",
+      "AnomalyHistGradientBoosting": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\soil_moisture_regression\\anomaly_regression\\anomalyhistgradientboosting_2015_2023.joblib"
+    }
+  },
+  "deployment_decision": "AnomalyExtraTrees is selected for the soil-moisture API: its pooled 2024-2026 rice-area-weighted RMSE and anomaly correlation improve over both the district-month climatology and direct regression baselines. It remains an experimental same-month estimate of the SMAP reference, not field validation."
+}

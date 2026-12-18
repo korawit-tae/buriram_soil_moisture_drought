@@ -1,0 +1,129 @@
+{
+  "model": "RandomForestClassifier",
+  "model_configuration": {
+    "n_estimators": 300,
+    "min_samples_leaf": 3,
+    "class_weight": "balanced_subsample",
+    "max_features": "sqrt",
+    "random_state": 42
+  },
+  "target": "Three-level class from district-month CHIRPS-derived SPI-3; classes 2 and 3 merged as severe/extreme.",
+  "training_years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "evaluation_years": [
+    2024,
+    2025,
+    2026
+  ],
+  "training_samples": 2415,
+  "evaluation_samples_by_year": {
+    "2024": 276,
+    "2025": 276,
+    "2026": 230
+  },
+  "temporal_leakage_checks": {
+    "training_and_evaluation_years_disjoint": true,
+    "imputation_fitted_on_training_only": true,
+    "class_mapping_fitted_on_training_and_fixed_by_spi_definition": true,
+    "rainfall_predictors_excluded_because_rainfall_generates_spi_labels": true,
+    "evaluation_used_for_model_fitting_or_selection": false
+  },
+  "class_recall_by_year": {
+    "2024": {
+      "low": 0.8571428571428571,
+      "moderate": 0.16666666666666666,
+      "high": null
+    },
+    "2025": {
+      "low": 0.9558232931726908,
+      "moderate": 0.6666666666666666,
+      "high": null
+    },
+    "2026": {
+      "low": 0.8797814207650273,
+      "moderate": 0.17142857142857143,
+      "high": 0.0
+    }
+  },
+  "rice_area_weighted_class_recall_by_year": {
+    "2024": {
+      "low": 0.8332336930064292,
+      "moderate": 0.07893820182549047,
+      "high": null
+    },
+    "2025": {
+      "low": 0.9444709104906475,
+      "moderate": 0.6586248709668501,
+      "high": null
+    },
+    "2026": {
+      "low": 0.8637392823479043,
+      "moderate": 0.14429360451354256,
+      "high": 0.0
+    }
+  },
+  "class_support_by_year": {
+    "2024": {
+      "low": {
+        "district_month_count": 252,
+        "rice_area_weight": 38470.39041105222
+      },
+      "moderate": {
+        "district_month_count": 24,
+        "rice_area_weight": 3233.975089676174
+      },
+      "high": {
+        "district_month_count": 0,
+        "rice_area_weight": 0.0
+      }
+    },
+    "2025": {
+      "low": {
+        "district_month_count": 249,
+        "rice_area_weight": 37216.46622074495
+      },
+      "moderate": {
+        "district_month_count": 27,
+        "rice_area_weight": 4487.899279983438
+      },
+      "high": {
+        "district_month_count": 0,
+        "rice_area_weight": 0.0
+      }
+    },
+    "2026": {
+      "low": {
+        "district_month_count": 183,
+        "rice_area_weight": 27863.564133020773
+      },
+      "moderate": {
+        "district_month_count": 35,
+        "rice_area_weight": 5280.620315804526
+      },
+      "high": {
+        "district_month_count": 12,
+        "rice_area_weight": 1609.4534684483594
+      }
+    }
+  },
+  "limitations": [
+    "Agreement is measured against CHIRPS-derived SPI-3 labels, not independent drought-impact observations.",
+    "The 2026 holdout is partial through October.",
+    "Class 2 may have no support in a year; recall is undefined, not zero.",
+    "Class probabilities are uncalibrated and are not operational drought warnings."
+  ],
+  "outputs": {
+    "predictions": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\random_forest_temporal_holdout\\random_forest_temporal_predictions.csv",
+    "summary_metrics": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\random_forest_temporal_holdout\\random_forest_temporal_metrics.csv",
+    "class_recall": "C:\\Users\\User\\Downloads\\buriram_soil_moisture_drought\\09_results\\spi3_drought_classification\\random_forest_temporal_holdout\\random_forest_temporal_class_recall.csv"
+  }
+}

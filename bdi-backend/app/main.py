@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.v1 import districts, historical, performance, predictions, soil_moisture
-from app.config import API_PREFIX, MODEL_PATH
+from app.config import API_PREFIX, CORS_ORIGIN_REGEX, CORS_ORIGINS, MODEL_PATH
 from app.database.connection import initialize_database
 
 
@@ -25,11 +25,8 @@ app = FastAPI(
 )
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "https://bdi-frontend-b8js0js7b-taeezx44s-projects.vercel.app",
-        "https://bdi-frontend.vercel.app",
-        "http://localhost:3000",
-    ],
+    allow_origins=CORS_ORIGINS,
+    allow_origin_regex=CORS_ORIGIN_REGEX,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

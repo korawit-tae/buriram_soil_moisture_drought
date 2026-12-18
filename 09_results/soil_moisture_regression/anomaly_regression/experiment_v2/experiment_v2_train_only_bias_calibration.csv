@@ -1,0 +1,13 @@
+﻿calibration_evaluation,outer_fold,outer_heldout_block,model,training_oof_sample_count,inner_fold_count,weighted_mean_error_pred_minus_SMAP,bias_subtracted_from_prediction
+spatial_inner_block_oof,1,block_2,Anomaly + Bias Correction,1575,4,-0.001729211397556425,-0.001729211397556425
+spatial_inner_block_oof,1,block_2,Anomaly + Coordinates + Bias Correction,1575,4,0.0002882296069583136,0.0002882296069583136
+spatial_inner_block_oof,2,block_3,Anomaly + Bias Correction,1890,4,-0.012658663866447204,-0.012658663866447204
+spatial_inner_block_oof,2,block_3,Anomaly + Coordinates + Bias Correction,1890,4,-0.005460504973212584,-0.005460504973212584
+spatial_inner_block_oof,3,block_4,Anomaly + Bias Correction,1995,4,-0.009757863421385777,-0.009757863421385777
+spatial_inner_block_oof,3,block_4,Anomaly + Coordinates + Bias Correction,1995,4,-0.003226138347219357,-0.003226138347219357
+spatial_inner_block_oof,4,block_5,Anomaly + Bias Correction,2100,4,-0.0050008426401320725,-0.0050008426401320725
+spatial_inner_block_oof,4,block_5,Anomaly + Coordinates + Bias Correction,2100,4,-0.002965027738659857,-0.002965027738659857
+spatial_inner_block_oof,5,block_1,Anomaly + Bias Correction,2100,4,-0.014678964252979373,-0.014678964252979373
+spatial_inner_block_oof,5,block_1,Anomaly + Coordinates + Bias Correction,2100,4,-0.020070951031319412,-0.020070951031319412
+temporal_year_heldout_oof,,,Anomaly + Bias Correction,2415,9,0.0031918961074662044,0.0031918961074662044
+temporal_year_heldout_oof,,,Anomaly + Coordinates + Bias Correction,2415,9,0.0031035157295057443,0.0031035157295057443
